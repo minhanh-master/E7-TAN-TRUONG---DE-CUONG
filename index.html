@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="handbook">
+<title>Đề cương Ôn tập Cuối học kì 1 — Tiếng Anh 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Page and surfaces (Handbook) */
+  --background: #ffffff;
+  --surface-container-low: #f3f2f1;
+  --surface-container: #e8e7e5;
+  --surface-container-high: #dbdad9;
+
+  /* Ink */
+  --on-surface: #0b0c0c;
+  --on-surface-variant: #505a5f;
+
+  /* Rules */
+  --outline: #0b0c0c;
+  --outline-variant: #b1b4b6;
+
+  /* Accents */
+  --primary: #162e51;
+  --on-primary: #ffffff;
+  --primary-container: #d2e2f1;
+  --on-primary-container: #0c2d4a;
+  --secondary: #4c2c92;
+  --tertiary: #1a569e;
+  --error: #d4351c;
+  --on-error: #ffffff;
+
+  /* Semantic */
+  --positive: #00703c;
+  --positive-bg: #e6f4ec;
+  --error-bg: #fdecea;
+  --warning: #b58900;
+
+  /* Focus */
+  --focus: #162e51;
+  --focus-yellow: #ffdd00;
+  --focus-ring: 3px solid var(--focus-yellow);
+  --focus-bar: inset 0 0 0 2px var(--on-surface);
+  --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+  /* Data series */
+  --data-1: #1a569e;
+  --data-2: #c75a0a;
+  --data-3: #28a197;
+  --data-4: #4c2c92;
+  --data-context: #b1b4b6;
+
+  /* Fonts */
+  --font-headline: 'Public Sans', sans-serif;
+  --font-body: 'Public Sans', sans-serif;
+  --font-label: 'Public Sans', sans-serif;
+
+  /* Shape */
+  --rounded: 0;
+  --rounded-lg: 0;
+  --rounded-full: 0;
+
+  /* Style effects */
+  --top-index-rule: 6px solid var(--primary);
+  --inset-rule: 5px solid var(--tertiary);
+  --inset-positive: 5px solid var(--positive);
+  --inset-error: 5px solid var(--error);
+  --button-ground: 0 2px 0 #091526;
+  --button-ground-secondary: 0 2px 0 #858686;
+
+  /* Type scale (Focused Tool) */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Header & Index Rule */
+.index-header {
+  border-top: var(--top-index-rule);
+  border-bottom: 1px solid var(--on-surface);
+  padding: var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.hero-block {
+  padding-top: var(--space-md);
+  border-bottom: 2px solid var(--on-surface);
+  padding-bottom: var(--space-lg);
+}
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--space-sm) 0;
+}
+.hero-sub {
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md) 0;
+  max-width: 70ch;
+}
+
+/* Status bar / KPI figures */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.kpi-inset {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+}
+.kpi-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kpi-value {
+  font-size: var(--headline-size);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin: var(--space-xs) 0;
+}
+.kpi-note {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Top Section Switcher + Toolbar */
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font: 600 0.9375rem/1.2 var(--font-label);
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--button-ground);
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.button:hover { background: var(--tertiary); }
+.button:active { transform: translateY(2px); box-shadow: none; }
+.button--secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  box-shadow: var(--button-ground-secondary);
+}
+.button--secondary:hover { background: var(--surface-container); }
+.button--active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: var(--button-ground);
+}
+.button--sm {
+  min-height: 38px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+.button:focus-visible, input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 0;
+  box-shadow: var(--focus-bar);
+}
+
+/* Two-column Workspace: Left Title Index, Right Content */
+.workspace-split {
+  display: grid;
+  grid-template-columns: minmax(260px, 310px) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.left-index {
+  border-top: var(--top-index-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+}
+.left-index-title {
+  font-size: var(--label-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-sm) 0;
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.nav-group-label {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: var(--space-md) 0 var(--space-xs) 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.nav-item-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-sm);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.nav-item-btn:hover { background: var(--surface-container); }
+.nav-item-btn.is-current {
+  border-left: 5px solid var(--primary);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+}
+.nav-item-meta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--on-surface-variant);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nav-item-btn.is-current .nav-item-meta { color: var(--on-primary-container); }
+
+/* Right Main Content */
+.content-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+.section-block {
+  border-top: 3px solid var(--on-surface);
+  padding-top: var(--space-md);
+}
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--headline-size);
+  margin: 0;
+  line-height: 1.2;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  font-size: 0.8125rem;
+}
+.status-tag {
+  display: inline-block;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.5rem;
+}
+.section-desc {
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-md) 0;
+}
+
+/* Inset Callouts & Passages */
+.inset {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.passage-title {
+  font-weight: 800;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-sm) 0;
+}
+.passage-body {
+  margin: 0;
+  max-width: 72ch;
+}
+.passage-body p {
+  margin: 0 0 var(--space-sm) 0;
+}
+.passage-body p:last-child { margin-bottom: 0; }
+.blank-slot {
+  display: inline-block;
+  min-width: 76px;
+  border-bottom: 2px solid var(--primary);
+  font-weight: 700;
+  text-align: center;
+  padding: 0 var(--space-xs);
+  color: var(--tertiary);
+}
+
+/* Question Row */
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.q-card {
+  border-bottom: 1px solid var(--outline-variant);
+  padding-bottom: var(--space-md);
+}
+.q-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.q-prompt {
+  font-weight: 700;
+  margin: 0;
+  max-width: 72ch;
+}
+.q-num {
+  color: var(--primary);
+  font-weight: 800;
+  margin-right: var(--space-xs);
+}
+.q-sublines {
+  background: var(--surface-container-low);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+  border-left: 3px solid var(--outline-variant);
+  font-size: 0.9375rem;
+}
+.q-sublines div { margin-bottom: 0.2rem; }
+.q-sublines div:last-child { margin-bottom: 0; }
+
+/* MCQ Options Grid */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.opt-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: 2px solid var(--outline-variant);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.opt-btn:hover { background: var(--surface-container-low); border-color: var(--outline); }
+.opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-weight: 800;
+  font-size: 0.8125rem;
+}
+.opt-btn.is-correct {
+  background: var(--positive-bg);
+  border-color: var(--positive);
+}
+.opt-btn.is-correct .opt-letter {
+  background: var(--positive);
+  color: var(--on-primary);
+}
+.opt-btn.is-wrong {
+  background: var(--error-bg);
+  border-color: var(--error);
+}
+.opt-btn.is-wrong .opt-letter {
+  background: var(--error);
+  color: var(--on-error);
+}
+
+/* Writing Inputs & Chips */
+.writing-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.field-label {
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+.text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 1rem;
+  border-radius: var(--rounded);
+}
+.chip-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.word-chip {
+  min-height: 36px;
+  padding: 0.25rem 0.625rem;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline);
+  color: var(--on-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.word-chip:hover { background: var(--primary-container); }
+.writing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-sm);
+}
+
+/* Feedback Panel */
+.feedback-panel {
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container-low);
+  border-left: var(--inset-rule);
+}
+.feedback-panel.is-correct {
+  background: var(--positive-bg);
+  border-left: var(--inset-positive);
+}
+.feedback-panel.is-wrong {
+  background: var(--error-bg);
+  border-left: var(--inset-error);
+}
+.feedback-status {
+  font-weight: 800;
+  margin-bottom: var(--space-xs);
+}
+.feedback-status.ok { color: var(--positive); }
+.feedback-status.err { color: var(--error); }
+.feedback-explain {
+  font-size: 0.9375rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+/* Knowledge Tables & Cards (Section B) */
+.search-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+.search-group {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.hb-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.hb-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.hb-table th {
+  font-weight: 700;
+  padding: var(--space-sm);
+  border-bottom: 2px solid var(--on-surface);
+  background: var(--background);
+}
+.hb-table td {
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.25rem 0.625rem;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border: 1px solid var(--tertiary);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.audio-btn:hover {
+  background: var(--tertiary);
+  color: var(--on-primary);
+}
+.ipa-text {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.word-head {
+  font-weight: 800;
+  color: var(--primary);
+}
+.grammar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.grammar-block {
+  border-left: var(--inset-rule);
+  background: var(--surface-container-low);
+  padding: var(--space-md);
+}
+.grammar-block h3 {
+  margin: 0 0 var(--space-xs) 0;
+  font-size: var(--subhead-size);
+  font-weight: 800;
+}
+.grammar-block ul {
+  margin: var(--space-xs) 0 0 0;
+  padding-left: 1.25rem;
+}
+.grammar-block li { margin-bottom: var(--space-xs); }
+.formula-line {
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  padding: var(--space-xs) var(--space-sm);
+  font-weight: 700;
+  margin: var(--space-xs) 0;
+}
+.voice-note {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Mobile Responsive */
+.mobile-nav-select-wrap {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+@media (max-width: 820px) {
+  .workspace-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+  .left-index { display: none; }
+  .mobile-nav-select-wrap { display: flex; }
+}
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+  .inset { padding: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page-grid">
+  <header>
+    <div class="index-header">
+      <span>TIẾNG ANH 7 • SỔ TAY ÔN TẬP CUỐI HỌC KÌ 1</span>
+      <span id="voice-status-badge" class="status-tag">GIỌNG ĐỌC: ANH - ANH (EN-GB)</span>
+    </div>
+    <div class="hero-block">
+      <h1 class="hero-title">Đề cương Ôn tập &amp; Hệ thống Kiến thức Tiếng Anh 7</h1>
+      <p class="hero-sub">
+        Chuyển thể toàn bộ 100 câu hỏi trong đề cương thành bài tập tương tác kèm giải thích chi tiết từng đáp án, kết hợp tổng hợp 30 từ vựng, 20 cụm từ cố định có loa phát âm chuẩn Anh – Anh, hệ thống ngữ pháp trọng tâm và 60 câu trắc nghiệm thực hành.
+      </p>
+      <div class="kpi-strip">
+        <div class="kpi-inset">
+          <div class="kpi-label">A. Đề cương (Q1–Q100)</div>
+          <div class="kpi-value" id="kpi-outline">0 / 92</div>
+          <div class="kpi-note" id="kpi-outline-acc">Chưa có câu nào được trả lời</div>
+        </div>
+        <div class="kpi-inset">
+          <div class="kpi-label">B. Thực hành (60 câu)</div>
+          <div class="kpi-value" id="kpi-practice">0 / 60</div>
+          <div class="kpi-note" id="kpi-practice-acc">Gồm 3 bộ × 20 câu trắc nghiệm</div>
+        </div>
+        <div class="kpi-inset">
+          <div class="kpi-label">Kho ghi nhớ</div>
+          <div class="kpi-value">30 + 20</div>
+          <div class="kpi-note">Từ vựng &amp; cụm từ cố định giọng Anh – Anh</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-row">
+    <div class="mode-tabs" role="tablist" aria-label="Chọn phần nội dung chính">
+      <button type="button" class="button button--active" id="tab-btn-outline" onclick="switchMainArea('outline')">A. Đề cương (Q1–Q100)</button>
+      <button type="button" class="button button--secondary" id="tab-btn-knowledge" onclick="switchMainArea('knowledge')">B. Kiến thức cần ghi nhớ (+60 câu)</button>
+    </div>
+    <div class="writing-actions">
+      <button type="button" class="button button--secondary button--sm" id="reset-progress-btn" onclick="handleResetProgress(this)">Đặt lại tiến độ</button>
+    </div>
+  </div>
+
+  <div class="mobile-nav-select-wrap">
+    <label for="mobile-section-select" class="field-label">Chuyển nhanh đến mục:</label>
+    <select id="mobile-section-select" class="text-input" onchange="selectSection(this.value)"></select>
+  </div>
+
+  <main class="workspace-split">
+    <aside class="left-index" aria-label="Mục lục nội dung">
+      <h2 class="left-index-title">Tiêu đề &amp; Mục lục</h2>
+      <div id="left-nav-container"></div>
+    </aside>
+
+    <section class="content-pane" id="right-content-pane" aria-live="polite"></section>
+  </main>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== DATA: PART A - DE CUONG (Q1 - Q100) ====================
+const OUTLINE_SECTIONS = [
+  {
+    id: 'part-a',
+    code: 'A',
+    title: 'PART A. LISTENING (Question 1 – Question 8)',
+    shortTitle: 'Part A. Listening (Q1–Q8)',
+    desc: 'Ôn tập các bài nghe trong SGK (Unit 1 đến Unit 6).',
+    type: 'info',
+    note: `Phần A trong đề cương gốc ghi chú: "Ôn tập các bài nghe trong SGK." Các chủ điểm nghe trọng tâm học kì 1 gồm: Hobbies (Sở thích), Healthy Living (Sống khỏe), Community Service (Hoạt động cộng đồng), Music and Arts (Âm nhạc và Nghệ thuật), Food and Drink (Đồ ăn và Thức uống), và A Visit to a School (Thăm một ngôi trường).`
+  },
+  {
+    id: 'part-b',
+    code: 'B',
+    title: 'PART B. PHONOLOGY (Question 9 – Question 14)',
+    shortTitle: 'Part B. Phonology (Q9–Q14)',
+    desc: 'Choose the word whose underlined part is pronounced differently from the others.',
+    type: 'mcq',
+    questions: [
+      {
+        id: 'Q9',
+        prompt: `Chọn từ có phần gạch chân phát âm khác với các từ còn lại:`,
+        options: [
+          { k: 'A', html: `vi<u>s</u>ion` },
+          { k: 'B', html: `deci<u>s</u>ion` },
+          { k: 'C', html: `mea<u>s</u>ure` },
+          { k: 'D', html: `<u>s</u>ure` }
+        ],
+        ans: 'D',
+        explain: `Đáp án D đúng. Trong từ "sure", chữ "s" phát âm là /ʃ/ (/ʃʊə(r)/). Các từ còn lại: vision (/ˈvɪʒn/), decision (/dɪˈsɪʒn/), measure (/ˈmeʒə(r)/) đều phát âm là /ʒ/.`
+      },
+      {
+        id: 'Q10',
+        prompt: `Chọn từ có phần gạch chân phát âm khác với các từ còn lại:`,
+        options: [
+          { k: 'A', html: `pref<u>er</u>` },
+          { k: 'B', html: `teach<u>er</u>` },
+          { k: 'C', html: `work<u>er</u>` },
+          { k: 'D', html: `farm<u>er</u>` }
+        ],
+        ans: 'A',
+        explain: `Đáp án A đúng. Trong "prefer" (/prɪˈfɜː(r)/), đuôi "-er" mang trọng âm nên phát âm là âm dài /ɜː/. Các từ teacher, worker, farmer đều có đuôi "-er" không nhấn trọng âm nên phát âm là /ə/.`
+      },
+      {
+        id: 'Q11',
+        prompt: `Chọn từ có phần gạch chân phát âm khác với các từ còn lại:`,
+        options: [
+          { k: 'A', html: `donat<u>ed</u>` },
+          { k: 'B', html: `help<u>ed</u>` },
+          { k: 'C', html: `cook<u>ed</u>` },
+          { k: 'D', html: `watch<u>ed</u>` }
+        ],
+        ans: 'A',
+        explain: `Đáp án A đúng. Quy tắc phát âm đuôi -ed: "donate" kết thúc bằng âm /t/ nên "donated" phát âm là /ɪd/. Các từ helped (/p/), cooked (/k/), watched (/tʃ/) kết thúc bằng âm vô thanh nên -ed phát âm là /t/.`
+      },
+      {
+        id: 'Q12',
+        prompt: `Chọn từ có phần gạch chân phát âm khác với các từ còn lại:`,
+        options: [
+          { k: 'A', html: `u<u>s</u>ual` },
+          { k: 'B', html: `lei<u>s</u>ure` },
+          { k: 'C', html: `trea<u>s</u>ure` },
+          { k: 'D', html: `<u>s</u>ugar` }
+        ],
+        ans: 'D',
+        explain: `Đáp án D đúng. "Sugar" (/ˈʃʊɡə(r)/) có âm "s" phát âm là /ʃ/. Ba từ còn lại: usual (/ˈjuːʒuəl/), leisure (/ˈleʒə(r)/), treasure (/ˈtreʒə(r)/) phát âm là /ʒ/.`
+      },
+      {
+        id: 'Q13',
+        prompt: `Chọn từ có phần gạch chân phát âm khác với các từ còn lại:`,
+        options: [
+          { k: 'A', html: `<u>f</u>at` },
+          { k: 'B', html: `<u>f</u>ruit` },
+          { k: 'C', html: `o<u>f</u>` },
+          { k: 'D', html: `<u>f</u>lu` }
+        ],
+        ans: 'C',
+        explain: `Đáp án C đúng. Giới từ "of" phát âm đặc biệt là /ɒv/ hoặc /əv/ (âm cuối /v/). Các từ fat (/fæt/), fruit (/fruːt/), flu (/fluː/) đều bắt đầu bằng âm /f/.`
+      },
+      {
+        id: 'Q14',
+        prompt: `Chọn từ có phần gạch chân phát âm khác với các từ còn lại:`,
+        options: [
+          { k: 'A', html: `collect<u>ed</u>` },
+          { k: 'B', html: `need<u>ed</u>` },
+          { k: 'C', html: `want<u>ed</u>` },
+          { k: 'D', html: `wash<u>ed</u>` }
+        ],
+        ans: 'D',
+        explain: `Đáp án D đúng. "Wash" kết thúc bằng âm vô thanh /ʃ/ nên "washed" có đuôi -ed phát âm là /t/. Các động từ collect (/t/), need (/d/), want (/t/) có -ed phát âm là /ɪd/.`
+      }
+    ]
+  },
+  {
+    id: 'part-c',
+    code: 'C',
+    title: 'PART C. VOCABULARY AND GRAMMAR (Question 15 – Question 39)',
+    shortTitle: 'Part C. Vocab & Grammar (Q15–Q39)',
+    desc: 'Choose A, B, C, or D to indicate the correct answer to each of the following questions.',
+    type: 'mcq',
+    questions: [
+      { id: 'Q15', prompt: `Modern pop music is quite _____ from traditional folk music.`, options: [{k:'A',text:`same`},{k:'B',text:`like`},{k:'C',text:`as`},{k:'D',text:`different`}], ans: 'D', explain: `Cấu trúc cố định "be different from..." (khác với...). Ở đây có giới từ "from" phía sau chỗ trống nên chọn D.` },
+      { id: 'Q16', prompt: `The children enjoy _____ models of small cars in their free time.`, options: [{k:'A',text:`make`},{k:'B',text:`to make`},{k:'C',text:`making`},{k:'D',text:`made`}], ans: 'C', explain: `Sau động từ chỉ sở thích "enjoy" luôn dùng danh động từ (V-ing) → enjoy making.` },
+      { id: 'Q17', prompt: `Reading in _____ light is very bad for your eyes.`, options: [{k:'A',text:`bright`},{k:'B',text:`soft`},{k:'C',text:`dim`},{k:'D',text:`coloured`}], ans: 'C', explain: `"dim light" nghĩa là ánh sáng mờ, thiếu sáng. Đọc sách trong ánh sáng mờ rất hại mắt.` },
+      { id: 'Q18', prompt: `How _____ flour do we need to make pancakes for breakfast?`, options: [{k:'A',text:`many`},{k:'B',text:`much`},{k:'C',text:`some`},{k:'D',text:`a lot`}], ans: 'B', explain: `"flour" (bột mì) là danh từ không đếm được nên câu hỏi số lượng dùng "How much".` },
+      { id: 'Q19', prompt: `Last summer, our class _____ old books and _____ them to children in mountainous areas.`, options: [{k:'A',text:`collect – send`},{k:'B',text:`collected – sent`},{k:'C',text:`collected – sended`},{k:'D',text:`collects – sends`}], ans: 'B', explain: `Dấu hiệu "Last summer" chỉ thì quá khứ đơn. "collect" có quy tắc → collected; "send" bất quy tắc → sent (không có "sended").` },
+      { id: 'Q20', prompt: `The midterm test takes place _____ November every year.`, options: [{k:'A',text:`at`},{k:'B',text:`on`},{k:'C',text:`in`},{k:'D',text:`by`}], ans: 'C', explain: `Trước tháng trong năm ("November") dùng giới từ "in".` },
+      { id: 'Q21', prompt: `My sister loves _____ coins from different countries in her free time.`, options: [{k:'A',text:`collect`},{k:'B',text:`to collecting`},{k:'C',text:`collecting`},{k:'D',text:`collected`}], ans: 'C', explain: `Động từ chỉ sở thích "love" kết hợp với V-ing (hoặc to V). Không có dạng "to collecting", nên chọn C. collecting.` },
+      { id: 'Q22', prompt: `You should wear a hat and use suncream to avoid getting _____.`, options: [{k:'A',text:`sunburn`},{k:'B',text:`chapped lips`},{k:'C',text:`acne`},{k:'D',text:`dim light`}], ans: 'A', explain: `Đội mũ và bôi kem chống nắng (suncream) để tránh bị cháy nắng ("sunburn").` },
+      { id: 'Q23', prompt: `Van Cao was a famous Vietnamese _____ who wrote "Tien Quan Ca".`, options: [{k:'A',text:`painter`},{k:'B',text:`actor`},{k:'C',text:`dancer`},{k:'D',text:`composer`}], ans: 'D', explain: `Văn Cao là nhà soạn nhạc / nhạc sĩ ("composer") sáng tác bài "Tiến Quân Ca".` },
+      { id: 'Q24', prompt: `Our school library opens _____ 7:30 a.m. every weekday.`, options: [{k:'A',text:`in`},{k:'B',text:`on`},{k:'C',text:`at`},{k:'D',text:`by`}], ans: 'C', explain: `Trước mốc giờ cụ thể ("7:30 a.m.") luôn dùng giới từ "at".` },
+      { id: 'Q25', prompt: `Yesterday, the volunteers _____ up litter in the park and _____ twenty young trees.`, options: [{k:'A',text:`pick – plant`},{k:'B',text:`picked – planted`},{k:'C',text:`are picking – plant`},{k:'D',text:`picks – planted`}], ans: 'B', explain: `Trạng từ "Yesterday" báo hiệu thì quá khứ đơn, cả hai động từ nối bằng "and" đều chia V-ed: picked – planted.` },
+      { id: 'Q26', prompt: `There isn't _____ milk left in the fridge. Can you buy some?`, options: [{k:'A',text:`some`},{k:'B',text:`any`},{k:'C',text:`many`},{k:'D',text:`a lot`}], ans: 'B', explain: `Trong câu phủ định ("isn't") với danh từ không đếm được ("milk"), dùng "any".` },
+      { id: 'Q27', prompt: `Water puppetry in Viet Nam is very _____ from other art forms in the world.`, options: [{k:'A',text:`same`},{k:'B',text:`different`},{k:'C',text:`like`},{k:'D',text:`as`}], ans: 'B', explain: `Cấu trúc "different from..." (khác với...). Múa rối nước ở Việt Nam rất khác với các loại hình nghệ thuật khác.` },
+      { id: 'Q28', prompt: `My grandfather enjoys _____ in the garden every morning.`, options: [{k:'A',text:`work`},{k:'B',text:`working`},{k:'C',text:`to work`},{k:'D',text:`worked`}], ans: 'B', explain: `Sau "enjoy" chỉ dùng V-ing → enjoys working.` },
+      { id: 'Q29', prompt: `In winter, you should use lip balm to avoid getting _____.`, options: [{k:'A',text:`sunburn`},{k:'B',text:`flu`},{k:'C',text:`chapped lips`},{k:'D',text:`red spots`}], ans: 'C', explain: `Vào mùa đông, dùng son dưỡng môi ("lip balm") để tránh bị nứt nẻ môi ("chapped lips").` },
+      { id: 'Q30', prompt: `This painting is not _____ expensive _____ the one in the National Gallery.`, options: [{k:'A',text:`more – than`},{k:'B',text:`as – as`},{k:'C',text:`different – from`},{k:'D',text:`like – as`}], ans: 'B', explain: `Cấu trúc so sánh không bằng: "not + as + tính từ + as" (không đắt bằng...).` },
+      { id: 'Q31', prompt: `Last month, our school _____ used books and toys to an orphanage.`, options: [{k:'A',text:`donate`},{k:'B',text:`donates`},{k:'C',text:`donated`},{k:'D',text:`donating`}], ans: 'C', explain: `Có "Last month" → chia thì quá khứ đơn: donated (đã quyên góp).` },
+      { id: 'Q32', prompt: `How _____ bottles of mineral water do we need for the picnic?`, options: [{k:'A',text:`much`},{k:'B',text:`many`},{k:'C',text:`some`},{k:'D',text:`any`}], ans: 'B', explain: `"bottles" (chai) là danh từ đếm được số nhiều nên câu hỏi số lượng dùng "How many".` },
+      { id: 'Q33', prompt: `The cello is a musical instrument, _____ the guitar.`, options: [{k:'A',text:`different`},{k:'B',text:`as`},{k:'C',text:`like`},{k:'D',text:`from`}], ans: 'C', explain: `Giới từ "like" đứng trước danh từ để chỉ sự tương đồng ("giống như cây đàn ghi-ta").` },
+      { id: 'Q34', prompt: `The students usually visit the Temple of Literature _____ autumn.`, options: [{k:'A',text:`in`},{k:'B',text:`on`},{k:'C',text:`at`},{k:'D',text:`by`}], ans: 'A', explain: `Trước các mùa trong năm ("autumn") dùng giới từ "in".` },
+      { id: 'Q35', prompt: `We should eat less fast food and _____ fresh vegetables to stay healthy.`, options: [{k:'A',text:`fewer`},{k:'B',text:`less`},{k:'C',text:`much`},{k:'D',text:`more`}], ans: 'D', explain: `Về nghĩa: nên ăn ít đồ ăn nhanh hơn ("less fast food") và NHIỀU rau tươi hơn ("more fresh vegetables").` },
+      { id: 'Q36', prompt: `This folk song is not _____ popular _____ the one we heard yesterday.`, options: [{k:'A',text:`more – than`},{k:'B',text:`different – from`},{k:'C',text:`as – as`},{k:'D',text:`like – as`}], ans: 'C', explain: `Cấu trúc so sánh không bằng với tính từ "popular": not as popular as...` },
+      { id: 'Q37', prompt: `What time _____ the art club open on Sundays?`, options: [{k:'A',text:`do`},{k:'B',text:`does`},{k:'C',text:`is`},{k:'D',text:`are`}], ans: 'B', explain: `Thì hiện tại đơn nói về lịch trình cố định. Chủ ngữ "the art club" là số ít và động từ thường là "open" → mượn trợ động từ "does".` },
+      { id: 'Q38', prompt: `Would you like _____ glass of winter melon juice?`, options: [{k:'A',text:`a`},{k:'B',text:`an`},{k:'C',text:`some`},{k:'D',text:`any`}], ans: 'A', explain: `"glass" là danh từ đếm được số ít bắt đầu bằng phụ âm /ɡ/ → dùng mạo từ "a" (a glass of...: một ly...).` },
+      { id: 'Q39', prompt: `Did you _____ elderly people at the nursing home last weekend?`, options: [{k:'A',text:`help`},{k:'B',text:`helped`},{k:'C',text:`helping`},{k:'D',text:`helps`}], ans: 'A', explain: `Trong câu hỏi thì quá khứ đơn đã có trợ động từ "Did", động từ chính giữ nguyên mẫu → help.` }
+    ]
+  },
+  {
+    id: 'part-d-1',
+    code: 'D.I',
+    title: 'PART D. READING — I. Cloze Passages (Question 40 – Question 60)',
+    shortTitle: 'Part D.I. Điền từ (Q40–Q60)',
+    desc: 'Choose A, B, C, or D to indicate the correct answer to each of the following blanks.',
+    type: 'cloze',
+    passages: [
+      {
+        title: `Passage 1 (Question 40 – Question 42)`,
+        text: `Making a simple omelette is quick and easy for breakfast. First, break three eggs into a bowl and add <span class="blank-slot">(40)</span> salt and pepper. Beat the eggs well with a fork. Next, heat a little cooking oil in a frying pan and add <span class="blank-slot">(41)</span> of chopped green onions. Pour the egg mixture into the pan and cook it for about two minutes. You can serve the hot omelette with <span class="blank-slot">(42)</span> of bread and a glass of fresh orange juice.`,
+        questions: [
+          { id: 'Q40', prompt: `Chỗ trống (40):`, options: [{k:'A',text:`a`},{k:'B',text:`an`},{k:'C',text:`some`},{k:'D',text:`many`}], ans: 'C', explain: `"salt and pepper" là danh từ không đếm được trong câu khẳng định → dùng "some" (một ít muối và tiêu).` },
+          { id: 'Q41', prompt: `Chỗ trống (41):`, options: [{k:'A',text:`lot`},{k:'B',text:`a lot`},{k:'C',text:`many`},{k:'D',text:`much`}], ans: 'B', explain: `Phía sau có giới từ "of" → dùng cụm "a lot of" (nhiều hành lá thái nhỏ). Không có "many of / much of / lot of" đứng một mình.` },
+          { id: 'Q42', prompt: `Chỗ trống (42):`, options: [{k:'A',text:`a slice`},{k:'B',text:`a litre`},{k:'C',text:`a bottle`},{k:'D',text:`a teaspoon`}], ans: 'A', explain: `Đơn vị đi với bánh mì ("bread") là lát → "a slice of bread" (một lát bánh mì).` }
+        ]
+      },
+      {
+        title: `Passage 2 (Question 43 – Question 45)`,
+        text: `<em>Pho</em> is one of the most popular dishes in Viet Nam. People enjoy it at any time of the day, from breakfast to dinner. To make a delicious bowl of beef <em>pho</em>, cooks need <span class="blank-slot">(43)</span> beef bones to stew for hours so the broth tastes sweet and rich. They also add <span class="blank-slot">(44)</span> of fresh herbs, green onions, and sliced beef before serving. People often eat it with <span class="blank-slot">(45)</span> of lime juice and a few slices of chilli to make the flavour even better.`,
+        questions: [
+          { id: 'Q43', prompt: `Chỗ trống (43):`, options: [{k:'A',text:`a`},{k:'B',text:`an`},{k:'C',text:`some`},{k:'D',text:`any`}], ans: 'C', explain: `Trong câu khẳng định, trước danh từ số nhiều "beef bones" (xương bò) dùng "some".` },
+          { id: 'Q44', prompt: `Chỗ trống (44):`, options: [{k:'A',text:`lot`},{k:'B',text:`lots`},{k:'C',text:`many`},{k:'D',text:`much`}], ans: 'B', explain: `Phía sau có "of" → cụm "lots of" (bằng với "a lot of": nhiều rau thơm tươi).` },
+          { id: 'Q45', prompt: `Chỗ trống (45):`, options: [{k:'A',text:`a teaspoon`},{k:'B',text:`a kilo`},{k:'C',text:`a litre`},{k:'D',text:`a bar`}], ans: 'A', explain: `Nước cốt chanh ("lime juice") ăn kèm phở dùng lượng nhỏ bằng thìa cà phê → "a teaspoon of lime juice".` }
+        ]
+      },
+      {
+        title: `Passage 3 (Question 46 – Question 50)`,
+        text: `Water puppetry is a traditional art form in Viet Nam. It began <span class="blank-slot">(46)</span> the 11th century in the villages of the Red River Delta. The puppets are made of wood and then painted in bright colours. The shows take place in a pool of water, and the puppeteers stand behind a screen to control the puppets using long bamboo rods. During the <span class="blank-slot">(47)</span>, a traditional Vietnamese orchestra plays folk <span class="blank-slot">(48)</span> with drums, wooden bells, and flutes. The stories are often about everyday <span class="blank-slot">(49)</span> in the countryside, such as farming and fishing. Today, water puppetry is very <span class="blank-slot">(50)</span> with both Vietnamese people and foreign tourists.`,
+        questions: [
+          { id: 'Q46', prompt: `Chỗ trống (46):`, options: [{k:'A',text:`on`},{k:'B',text:`at`},{k:'C',text:`in`},{k:'D',text:`for`}], ans: 'C', explain: `Trước thế kỉ ("the 11th century") dùng giới từ "in".` },
+          { id: 'Q47', prompt: `Chỗ trống (47):`, options: [{k:'A',text:`performance`},{k:'B',text:`painter`},{k:'C',text:`portrait`},{k:'D',text:`gallery`}], ans: 'A', explain: `"During the performance" nghĩa là trong suốt buổi biểu diễn.` },
+          { id: 'Q48', prompt: `Chỗ trống (48):`, options: [{k:'A',text:`art`},{k:'B',text:`music`},{k:'C',text:`film`},{k:'D',text:`photo`}], ans: 'B', explain: `"plays folk music" = chơi nhạc dân gian (phù hợp với dàn nhạc trống, mõ, sáo).` },
+          { id: 'Q49', prompt: `Chỗ trống (49):`, options: [{k:'A',text:`hobby`},{k:'B',text:`life`},{k:'C',text:`exam`},{k:'D',text:`food`}], ans: 'B', explain: `"everyday life in the countryside" = đời sống hằng ngày ở nông thôn.` },
+          { id: 'Q50', prompt: `Chỗ trống (50):`, options: [{k:'A',text:`different`},{k:'B',text:`difficult`},{k:'C',text:`popular`},{k:'D',text:`expensive`}], ans: 'C', explain: `Cấu trúc "be popular with somebody" = phổ biến, được ưa chuộng bởi ai đó.` }
+        ]
+      },
+      {
+        title: `Passage 4 (Question 51 – Question 55)`,
+        text: `Binh Minh Lower Secondary School is a large and friendly school in Ha Noi. It is located <span class="blank-slot">(51)</span> a quiet street near a green park. Classes at the school always start <span class="blank-slot">(52)</span> 7:15 a.m. from Monday to Friday. Students enjoy reading books and newspapers in the bright school <span class="blank-slot">(53)</span> during break time. There is also a modern <span class="blank-slot">(54)</span> with forty new computers for IT lessons. Every year, the school organizes many exciting <span class="blank-slot">(55)</span> activities such as tree planting and sports competitions for all students.`,
+        questions: [
+          { id: 'Q51', prompt: `Chỗ trống (51):`, options: [{k:'A',text:`in`},{k:'B',text:`on`},{k:'C',text:`at`},{k:'D',text:`between`}], ans: 'B', explain: `Nằm trên một con đường ("a quiet street") dùng giới từ "on".` },
+          { id: 'Q52', prompt: `Chỗ trống (52):`, options: [{k:'A',text:`at`},{k:'B',text:`in`},{k:'C',text:`on`},{k:'D',text:`for`}], ans: 'A', explain: `Trước giờ cụ thể ("7:15 a.m.") dùng giới từ "at".` },
+          { id: 'Q53', prompt: `Chỗ trống (53):`, options: [{k:'A',text:`gym`},{k:'B',text:`library`},{k:'C',text:`garden`},{k:'D',text:`canteen`}], ans: 'B', explain: `Nơi học sinh đọc sách và báo ("reading books and newspapers") là thư viện trường ("school library").` },
+          { id: 'Q54', prompt: `Chỗ trống (54):`, options: [{k:'A',text:`science lab`},{k:'B',text:`art room`},{k:'C',text:`computer room`},{k:'D',text:`playground`}], ans: 'C', explain: `Có 40 máy tính mới phục vụ môn Tin học (IT) → phòng tin học ("computer room").` },
+          { id: 'Q55', prompt: `Chỗ trống (55):`, options: [{k:'A',text:`outdoor`},{k:'B',text:`entrance`},{k:'C',text:`royal`},{k:'D',text:`midterm`}], ans: 'A', explain: `Trồng cây và thi đấu thể thao là các hoạt động ngoài trời ("outdoor activities").` }
+        ]
+      },
+      {
+        title: `Passage 5 (Question 56 – Question 60)`,
+        text: `Quoc Hoc - Hue is one of the oldest and most famous schools in Viet Nam. It is located <span class="blank-slot">(56)</span> the bank of the Huong River in Hue. The school was founded <span class="blank-slot">(57)</span> 1896 and has a very long history. Students study in beautiful red buildings and do outdoor activities in the large <span class="blank-slot">(58)</span>. There is also a modern <span class="blank-slot">(59)</span> where students do experiments in Physics and Chemistry. To study at this school, students have to pass a difficult <span class="blank-slot">(60)</span> exam. Many famous leaders and scientists in Viet Nam studied here.`,
+        questions: [
+          { id: 'Q56', prompt: `Chỗ trống (56):`, options: [{k:'A',text:`in`},{k:'B',text:`on`},{k:'C',text:`at`},{k:'D',text:`under`}], ans: 'B', explain: `Cụm cố định "on the bank of the river" = bên bờ sông.` },
+          { id: 'Q57', prompt: `Chỗ trống (57):`, options: [{k:'A',text:`on`},{k:'B',text:`at`},{k:'C',text:`in`},{k:'D',text:`for`}], ans: 'C', explain: `Trước năm cụ thể ("1896") dùng giới từ "in".` },
+          { id: 'Q58', prompt: `Chỗ trống (58):`, options: [{k:'A',text:`playground`},{k:'B',text:`library`},{k:'C',text:`computer room`},{k:'D',text:`classroom`}], ans: 'A', explain: `Các hoạt động ngoài trời diễn ra ở sân trường rộng ("large playground").` },
+          { id: 'Q59', prompt: `Chỗ trống (59):`, options: [{k:'A',text:`gym`},{k:'B',text:`art room`},{k:'C',text:`science lab`},{k:'D',text:`canteen`}], ans: 'C', explain: `Nơi làm thí nghiệm Vật lí và Hóa học ("do experiments in Physics and Chemistry") là phòng thí nghiệm khoa học ("science lab").` },
+          { id: 'Q60', prompt: `Chỗ trống (60):`, options: [{k:'A',text:`midterm`},{k:'B',text:`entrance`},{k:'C',text:`final`},{k:'D',text:`outdoor`}], ans: 'B', explain: `Để vào học ở trường ("To study at this school"), học sinh phải vượt qua kì thi tuyển sinh đầu vào ("entrance exam").` }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'part-d-2',
+    code: 'D.II',
+    title: 'PART D. READING — II. Reading Comprehension (Question 61 – Question 70)',
+    shortTitle: 'Part D.II. Đọc hiểu (Q61–Q70)',
+    desc: 'Read the passages and choose the best answers to the questions below.',
+    type: 'reading',
+    passages: [
+      {
+        title: `Reading 1 (Question 61 – Question 65)`,
+        text: `<p>Staying healthy helps students study better and feel happier every day. However, many students skip breakfast or eat too much junk food between classes. These bad habits can make them feel tired and lose focus during lessons.</p><p>To stay healthy at school, students should follow three simple tips. First, never skip breakfast because it gives your brain energy for the morning. A bowl of noodle soup or some bread with eggs and fruit is a great choice. Second, drink enough water instead of sweet soft drinks. Water keeps your body cool and helps prevent dry skin. Third, do not sit in the classroom all day. At break time, walk around the schoolyard, stretch your arms, or play badminton with your friends.</p><p>Remember that good health starts with small daily choices. When you take care of your body, you will have more energy to learn and enjoy school life.</p>`,
+        questions: [
+          { id: 'Q61', prompt: `What is the main idea of the passage?`, options: [{k:'A',text:`Why students should play badminton after school.`},{k:'B',text:`Simple ways for students to stay healthy at school.`},{k:'C',text:`The most popular breakfast dishes in Viet Nam.`},{k:'D',text:`Why students feel tired when they study hard.`}], ans: 'B', explain: `Đoạn 2 nêu rõ: "To stay healthy at school, students should follow three simple tips." → Ý chính là những cách đơn giản giúp học sinh sống khỏe ở trường.` },
+          { id: 'Q62', prompt: `How many simple tips are mentioned in the second paragraph?`, options: [{k:'A',text:`2`},{k:'B',text:`3`},{k:'C',text:`4`},{k:'D',text:`5`}], ans: 'B', explain: `Đoạn 2 nêu rõ "three simple tips" (First... Second... Third...) → 3 mẹo.` },
+          { id: 'Q63', prompt: `Which of the following is NOT TRUE according to the passage?`, options: [{k:'A',text:`Skipping breakfast can make students feel tired in class.`},{k:'B',text:`Drinking enough water helps prevent dry skin.`},{k:'C',text:`Students should sit in the classroom during break time.`},{k:'D',text:`Bread with eggs and fruit is a good breakfast choice.`}], ans: 'C', explain: `Bài đọc viết: "do not sit in the classroom all day. At break time, walk around the schoolyard..." Vì vậy câu C (nên ngồi trong lớp vào giờ ra chơi) là SAI so với bài.` },
+          { id: 'Q64', prompt: `What should students drink instead of sweet soft drinks?`, options: [{k:'A',text:`Coffee.`},{k:'B',text:`Milk tea.`},{k:'C',text:`Water.`},{k:'D',text:`Energy drinks.`}], ans: 'C', explain: `Thông tin trong bài: "Second, drink enough water instead of sweet soft drinks." → Nước lọc (Water).` },
+          { id: 'Q65', prompt: `Why should students never skip breakfast?`, options: [{k:'A',text:`Because it gives their brains energy for the morning.`},{k:'B',text:`Because it helps them avoid playing sports at break time.`},{k:'C',text:`Because school canteens do not sell lunch.`},{k:'D',text:`Because it makes them sleep better at night.`}], ans: 'A', explain: `Bài viết: "never skip breakfast because it gives your brain energy for the morning."` }
+        ]
+      },
+      {
+        title: `Reading 2 (Question 66 – Question 70)`,
+        text: `<p>Having healthy habits is very important for teenagers because their bodies and minds are still growing. Many students spend too much time on phones and computers, so they do not get enough exercise or sleep. However, making a few small changes every day can help you feel much better.</p><p>First, eating a balanced diet gives you energy for school and sports. You should eat more coloured vegetables, fresh fruit, and tofu, and avoid drinking too many soft drinks. Second, staying active keeps your body strong. Cycling, swimming, or jogging for thirty minutes a day helps you keep fit and avoid putting on weight. Third, teenagers need about eight to nine hours of sleep each night. Going to bed early helps your brain rest and improves your memory. Finally, keeping clean—such as washing your hands and face regularly—helps prevent flu and skin problems like acne.</p><p>Start building these simple habits today, and you will enjoy a happier and healthier life.</p>`,
+        questions: [
+          { id: 'Q66', prompt: `What is the main idea of the passage?`, options: [{k:'A',text:`Teenagers spend too much time on computers.`},{k:'B',text:`Simple daily habits can help teenagers stay healthy.`},{k:'C',text:`Soft drinks are the main cause of skin problems.`},{k:'D',text:`Sleeping is more important than exercising.`}], ans: 'B', explain: `Cả bài nói về tầm quan trọng và 4 thói quen hằng ngày đơn giản giúp thanh thiếu niên khỏe mạnh hơn.` },
+          { id: 'Q67', prompt: `How many hours of sleep do teenagers need each night?`, options: [{k:'A',text:`Six to seven hours.`},{k:'B',text:`Seven to eight hours.`},{k:'C',text:`Eight to nine hours.`},{k:'D',text:`Nine to ten hours.`}], ans: 'C', explain: `Thông tin đoạn 2: "Third, teenagers need about eight to nine hours of sleep each night."` },
+          { id: 'Q68', prompt: `Which of the following is NOT TRUE according to the passage?`, options: [{k:'A',text:`Coloured vegetables and tofu are good for a balanced diet.`},{k:'B',text:`Exercising for thirty minutes a day helps you keep fit.`},{k:'C',text:`Washing your face regularly can help prevent acne.`},{k:'D',text:`Teenagers should drink soft drinks to get more energy.`}], ans: 'D', explain: `Bài khuyên "avoid drinking too many soft drinks" (tránh uống quá nhiều nước ngọt), nên nói nên uống nước ngọt để có năng lượng là KHÔNG ĐÚNG.` },
+          { id: 'Q69', prompt: `How many healthy habits are mentioned in the second paragraph?`, options: [{k:'A',text:`2`},{k:'B',text:`3`},{k:'C',text:`4`},{k:'D',text:`5`}], ans: 'C', explain: `Đoạn 2 liệt kê 4 thói quen: First (chế độ ăn cân bằng), Second (vận động), Third (ngủ đủ giấc), Finally (giữ sạch sẽ).` },
+          { id: 'Q70', prompt: `Why should teenagers go to bed early?`, options: [{k:'A',text:`Because it helps their brains rest and improves their memory.`},{k:'B',text:`Because they will not need to do exercise the next day.`},{k:'C',text:`Because it helps them avoid drinking soft drinks.`},{k:'D',text:`Because they have to wake up at five o'clock.`}], ans: 'A', explain: `Thông tin trong bài: "Going to bed early helps your brain rest and improves your memory."` }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'part-e-1',
+    code: 'E.I',
+    title: 'PART E. WRITING — I. Conversation Arrangement (Question 71 – Question 74)',
+    shortTitle: 'Part E.I. Sắp xếp hội thoại (Q71–Q74)',
+    desc: 'Choose A, B, C, or D to indicate the correct arrangement of the sentences to make a meaningful conversation.',
+    type: 'mcq',
+    questions: [
+      {
+        id: 'Q71',
+        prompt: `Sắp xếp các câu sau thành đoạn hội thoại hợp lí:`,
+        sublines: [
+          `a. Mai: Great! I'll meet you at the theatre at 6:45 p.m.`,
+          `b. Mai: I'd love to! What time does the show start?`,
+          `c. Phong: It starts at 7:00 p.m. on Saturday evening.`,
+          `d. Phong: Would you like to go to a water puppet show with me this weekend, Mai?`
+        ],
+        options: [{k:'A',text:`d - b - c - a`},{k:'B',text:`d - c - b - a`},{k:'C',text:`b - d - c - a`},{k:'D',text:`d - a - b - c`}],
+        ans: 'A',
+        explain: `Thứ tự logic: (d) Phong mời Mai đi xem múa rối nước → (b) Mai nhận lời và hỏi giờ bắt đầu → (c) Phong trả lời lúc 7:00 tối thứ Bảy → (a) Mai hẹn gặp lúc 6:45.`
+      },
+      {
+        id: 'Q72',
+        prompt: `Sắp xếp các câu sau thành đoạn hội thoại hợp lí:`,
+        sublines: [
+          `a. Lan: That sounds delicious! What about something to drink?`,
+          `b. Lan: I'm hungry. What should we have for lunch, Nam?`,
+          `c. Nam: Let's have some iced green tea. It's very refreshing.`,
+          `d. Nam: How about a bowl of beef noodle soup? It's my favourite dish.`
+        ],
+        options: [{k:'A',text:`b - a - d - c`},{k:'B',text:`b - d - a - c`},{k:'C',text:`d - b - a - c`},{k:'D',text:`a - d - b - c`}],
+        ans: 'B',
+        explain: `Thứ tự logic: (b) Lan nói đói và hỏi ăn trưa gì → (d) Nam gợi ý phở bò → (a) Lan khen ngon và hỏi uống gì → (c) Nam đề xuất trà xanh đá.`
+      },
+      {
+        id: 'Q73',
+        prompt: `Sắp xếp các câu sau thành đoạn hội thoại hợp lí:`,
+        sublines: [
+          `a. Nick: That's wonderful! When do you usually do those activities?`,
+          `b. Nick: What outdoor activities do students do at your school, Nga?`,
+          `c. Nga: We often water flowers and plant trees in the school garden.`,
+          `d. Nga: We usually do them on Friday afternoons after class.`
+        ],
+        options: [{k:'A',text:`b - a - c - d`},{k:'B',text:`c - b - a - d`},{k:'C',text:`b - d - a - c`},{k:'D',text:`b - c - a - d`}],
+        ans: 'D',
+        explain: `Thứ tự logic: (b) Nick hỏi hoạt động ngoài trời ở trường Nga → (c) Nga trả lời tưới hoa, trồng cây → (a) Nick hỏi khi nào làm → (d) Nga trả lời chiều thứ Sáu.`
+      },
+      {
+        id: 'Q74',
+        prompt: `Sắp xếp các câu sau thành đoạn hội thoại hợp lí:`,
+        sublines: [
+          `a. Minh: Yes, I did. It's a very large school with a modern library and a science lab.`,
+          `b. Minh: It's on the second floor, right next to the computer room.`,
+          `c. Hoa: Did you visit your cousin's new school last weekend, Minh?`,
+          `d. Hoa: Really? Where is the science lab in that school?`
+        ],
+        options: [{k:'A',text:`c - d - a - b`},{k:'B',text:`a - c - d - b`},{k:'C',text:`c - a - d - b`},{k:'D',text:`d - a - c - b`}],
+        ans: 'C',
+        explain: `Thứ tự logic: (c) Hoa hỏi Minh cuối tuần trước có thăm trường mới của anh họ không → (a) Minh xác nhận và kể về thư viện, phòng thí nghiệm → (d) Hoa hỏi phòng thí nghiệm ở đâu → (b) Minh chỉ vị trí trên tầng 2.`
+      }
+    ]
+  },
+  {
+    id: 'part-e-2',
+    code: 'E.II',
+    title: 'PART E. WRITING — II. Rearrange the Words (Question 75 – Question 87)',
+    shortTitle: 'Part E.II. Sắp xếp câu (Q75–Q87)',
+    desc: 'Rearrange the given words and phrases to make complete sentences. Gõ câu hoàn chỉnh hoặc bấm các thẻ từ gợi ý bên dưới.',
+    type: 'rearrange',
+    questions: [
+      { id: 'Q75', prompt: `building / enjoys / Nam / dollhouses / cardboard / from /.`, chips: ['Nam','enjoys','building','dollhouses','from','cardboard','.'], answers: [`Nam enjoys building dollhouses from cardboard.`], explain: `Cấu trúc: S + enjoy + V-ing + O + from + chất liệu. "Nam thích làm nhà búp bê từ bìa cứng."` },
+      { id: 'Q76', prompt: `country music / from / is / rock music / different /.`, chips: ['Country music','is','different','from','rock music','.'], answers: [`Country music is different from rock music.`,`Rock music is different from country music.`], explain: `Cấu trúc so sánh khác nhau: A + be + different from + B.` },
+      { id: 'Q77', prompt: `do / how many / need / we / for the soup / eggs /?`, chips: ['How many','eggs','do','we','need','for the soup','?'], answers: [`How many eggs do we need for the soup?`], explain: `Câu hỏi số lượng với danh từ đếm được số nhiều: How many + N(s/es) + do/does + S + V?` },
+      { id: 'Q78', prompt: `last Sunday / picked up / in the park / litter / we /.`, chips: ['We','picked up','litter','in the park','last Sunday','.'], answers: [`We picked up litter in the park last Sunday.`,`Last Sunday, we picked up litter in the park.`,`Last Sunday we picked up litter in the park.`], explain: `Trật tự câu thì quá khứ đơn: S + V-ed + O + nơi chốn + thời gian.` },
+      { id: 'Q79', prompt: `makes / often / my sister / in her free time / dollhouses /.`, chips: ['My sister','often','makes','dollhouses','in her free time','.'], answers: [`My sister often makes dollhouses in her free time.`], explain: `Trạng từ tần suất "often" đứng trước động từ thường "makes". Cụm "in her free time" đặt ở cuối câu.` },
+      { id: 'Q80', prompt: `coloured vegetables / eating / good / is / your eyes / for /.`, chips: ['Eating','coloured vegetables','is','good','for','your eyes','.'], answers: [`Eating coloured vegetables is good for your eyes.`], explain: `Danh động từ làm chủ ngữ số ít: "Eating coloured vegetables" + "is good for..." (tốt cho mắt của bạn).` },
+      { id: 'Q81', prompt: `is / as / your painting / mine / as / colourful /.`, chips: ['Your painting','is','as','colourful','as','mine','.'], answers: [`Your painting is as colourful as mine.`,`Mine is as colourful as your painting.`], explain: `So sánh bằng: S1 + be + as + adj + as + S2 ("mine" = bức tranh của tôi).` },
+      { id: 'Q82', prompt: `do / how much / need / you / for the cake / sugar /?`, chips: ['How much','sugar','do','you','need','for the cake','?'], answers: [`How much sugar do you need for the cake?`], explain: `"sugar" không đếm được nên dùng "How much sugar + do + you + need + for the cake?"` },
+      { id: 'Q83', prompt: `goes / usually / my father / at the weekend / fishing /.`, chips: ['My father','usually','goes','fishing','at the weekend','.'], answers: [`My father usually goes fishing at the weekend.`], explain: `Trạng từ "usually" đứng trước động từ "goes"; cụm "go fishing" + thời gian "at the weekend".` },
+      { id: 'Q84', prompt: `there / any / in / is / the kitchen / butter /?`, chips: ['Is','there','any','butter','in','the kitchen','?'], answers: [`Is there any butter in the kitchen?`], explain: `Câu hỏi với danh từ không đếm được: Is there + any + N(không đếm được) + nơi chốn?` },
+      { id: 'Q85', prompt: `tofu / eating / good / is / your health / for /.`, chips: ['Eating','tofu','is','good','for','your health','.'], answers: [`Eating tofu is good for your health.`], explain: `"Eating tofu" làm chủ ngữ số ít + "is good for your health" (tốt cho sức khỏe).` },
+      { id: 'Q86', prompt: `painting / from / photography / is / different /.`, chips: ['Painting','is','different','from','photography','.'], answers: [`Painting is different from photography.`,`Photography is different from painting.`], explain: `Cấu trúc: A + is + different from + B (Hội họa khác với nhiếp ảnh).` },
+      { id: 'Q87', prompt: `on / our school / the second floor / has / a computer room /.`, chips: ['Our school','has','a computer room','on','the second floor','.'], answers: [`Our school has a computer room on the second floor.`], explain: `Giới từ chỉ tầng lầu luôn dùng "on": "on the second floor" (ở tầng hai).` }
+    ]
+  },
+  {
+    id: 'part-e-3',
+    code: 'E.III',
+    title: 'PART E. WRITING — III. Sentence Building (Question 88 – Question 100)',
+    shortTitle: 'Part E.III. Viết câu từ gợi ý (Q88–Q100)',
+    desc: 'Write complete sentences from the prompts. You may have to change the words or add some.',
+    type: 'prompts',
+    questions: [
+      { id: 'Q88', prompt: `My best friend / love / do / judo / after school.`, answers: [`My best friend loves doing judo after school.`,`My best friend loves to do judo after school.`], explain: `Chủ ngữ số ít "My best friend" → động từ chia thì hiện tại đơn thêm -s ("loves"), sau "love" dùng V-ing ("doing judo").` },
+      { id: 'Q89', prompt: `they / plant / trees / the schoolyard / last Sunday?`, answers: [`Did they plant trees in the schoolyard last Sunday?`], explain: `Dấu hiệu "last Sunday" (quá khứ đơn) ở câu hỏi → mượn "Did" đầu câu, "plant" nguyên mẫu, thêm giới từ "in" trước "the schoolyard".` },
+      { id: 'Q90', prompt: `Classical music / not / be / as / loud / rock music.`, answers: [`Classical music is not as loud as rock music.`,`Classical music isn't as loud as rock music.`], explain: `So sánh không bằng ở hiện tại đơn: Classical music (số ít) + is not + as + loud + as + rock music.` },
+      { id: 'Q91', prompt: `My brother / not / like / play / board games.`, answers: [`My brother does not like playing board games.`,`My brother doesn't like playing board games.`,`My brother does not like to play board games.`,`My brother doesn't like to play board games.`], explain: `Phủ định hiện tại đơn với chủ ngữ số ít "My brother" dùng "does not / doesn't like" + V-ing ("playing").` },
+      { id: 'Q92', prompt: `You / should / wash / your hands / before meals.`, answers: [`You should wash your hands before meals.`], explain: `Sau động từ khuyết thiếu "should" luôn dùng động từ nguyên mẫu không "to" ("wash").` },
+      { id: 'Q93', prompt: `This concert / not / be / as / exciting / the one last year.`, answers: [`This concert is not as exciting as the one last year.`,`This concert isn't as exciting as the one last year.`], explain: `Chủ ngữ số ít "This concert" + is not + as + exciting + as + the one last year.` },
+      { id: 'Q94', prompt: `We / tutor / street children / English / last summer.`, answers: [`We tutored street children in English last summer.`,`We tutored street children English last summer.`], explain: `"last summer" → chia quá khứ đơn "tutored", có thể thêm giới từ "in" trước môn học ("in English").` },
+      { id: 'Q95', prompt: `My sister / not / enjoy / watch / horror films.`, answers: [`My sister does not enjoy watching horror films.`,`My sister doesn't enjoy watching horror films.`], explain: `Chủ ngữ số ít "My sister" → "doesn't enjoy" + V-ing ("watching"). Lưu ý: sau "enjoy" chỉ dùng V-ing.` },
+      { id: 'Q96', prompt: `How many / tablespoon / sugar / you / need / your tea?`, answers: [`How many tablespoons of sugar do you need for your tea?`], explain: `Sau "How many" danh từ đếm được phải chia số nhiều ("tablespoons"), thêm "of" (tablespoons of sugar), trợ động từ "do", và giới từ "for" trước "your tea".` },
+      { id: 'Q97', prompt: `you / donate / warm clothes / poor children / last winter?`, answers: [`Did you donate warm clothes to poor children last winter?`], explain: `Quá khứ đơn với "last winter" → câu hỏi dùng "Did you donate...", cấu trúc "donate sth to sb".` },
+      { id: 'Q98', prompt: `This film / not / be / as / interesting / the book.`, answers: [`This film is not as interesting as the book.`,`This film isn't as interesting as the book.`], explain: `So sánh không bằng: This film + is not + as + interesting + as + the book.` },
+      { id: 'Q99', prompt: `They / have / an outdoor activity / the school garden / Saturday mornings.`, answers: [`They have an outdoor activity in the school garden on Saturday mornings.`], explain: `Thói quen hiện tại đơn: dùng "in" trước "the school garden" và "on" trước thứ/buổi cụ thể ("on Saturday mornings").` },
+      { id: 'Q100', prompt: `The students / do / morning exercise / the playground / 7:00 a.m.`, answers: [`The students do morning exercise in the playground at 7:00 a.m.`,`The students do morning exercises in the playground at 7:00 a.m.`], explain: `Thêm "in" trước nơi chốn ("in the playground") và "at" trước mốc giờ ("at 7:00 a.m.").` }
+    ]
+  }
+];
+
+// ==================== DATA: PART B - KNOWLEDGE BASE ====================
+// 30 Vocabulary items extracted directly from the study guide
+const VOCAB_30 = [
+  { w: 'vision', ipa: '/ˈvɪʒn/', pos: 'n', vi: 'tầm nhìn, thị lực', ex: 'Good lighting protects your vision.' },
+  { w: 'measure', ipa: '/ˈmeʒə(r)/', pos: 'v/n', vi: 'đo lường; biện pháp', ex: 'Measure two teaspoons of sugar.' },
+  { w: 'leisure', ipa: '/ˈleʒə(r)/', pos: 'n', vi: 'thời gian rảnh rỗi', ex: 'Reading is a popular leisure activity.' },
+  { w: 'donate', ipa: '/dəʊˈneɪt/', pos: 'v', vi: 'quyên góp, ủng hộ', ex: 'Our school donated old books to an orphanage.' },
+  { w: 'cardboard', ipa: '/ˈkɑːdbɔːd/', pos: 'n', vi: 'bìa các-tông, bìa cứng', ex: 'Nam enjoys building dollhouses from cardboard.' },
+  { w: 'dollhouse', ipa: '/ˈdɒlhaʊs/', pos: 'n', vi: 'nhà búp bê', ex: 'My sister often makes dollhouses in her free time.' },
+  { w: 'dim', ipa: '/dɪm/', pos: 'adj', vi: 'mờ, thiếu ánh sáng', ex: 'Reading in dim light is bad for your eyes.' },
+  { w: 'sunburn', ipa: '/ˈsʌnbɜːn/', pos: 'n', vi: 'cháy nắng', ex: 'Use suncream to avoid getting sunburn.' },
+  { w: 'chapped lips', ipa: '/tʃæpt lɪps/', pos: 'n.p', vi: 'môi nứt nẻ', ex: 'Use lip balm to avoid chapped lips.' },
+  { w: 'acne', ipa: '/ˈækni/', pos: 'n', vi: 'mụn trứng cá', ex: 'Washing your face regularly helps prevent acne.' },
+  { w: 'composer', ipa: '/kəmˈpəʊzə(r)/', pos: 'n', vi: 'nhà soạn nhạc, nhạc sĩ', ex: 'Van Cao was a famous Vietnamese composer.' },
+  { w: 'orphanage', ipa: '/ˈɔːfənɪdʒ/', pos: 'n', vi: 'trại trẻ mồ côi', ex: 'They donated toys to an orphanage.' },
+  { w: 'volunteer', ipa: '/ˌvɒlənˈtɪə(r)/', pos: 'n/v', vi: 'tình nguyện viên; tình nguyện', ex: 'The volunteers picked up litter in the park.' },
+  { w: 'litter', ipa: '/ˈlɪtə(r)/', pos: 'n', vi: 'rác thải (vứt bừa bãi)', ex: 'Do not drop litter in the schoolyard.' },
+  { w: 'nursing home', ipa: '/ˈnɜːsɪŋ həʊm/', pos: 'n.p', vi: 'viện dưỡng lão', ex: 'We helped elderly people at the nursing home.' },
+  { w: 'tutor', ipa: '/ˈtjuːtə(r)/', pos: 'v/n', vi: 'dạy kèm; gia sư', ex: 'We tutored street children in English last summer.' },
+  { w: 'water puppetry', ipa: '/ˈwɔːtə pʌpɪtri/', pos: 'n.p', vi: 'múa rối nước', ex: 'Water puppetry began in the 11th century.' },
+  { w: 'performance', ipa: '/pəˈfɔːməns/', pos: 'n', vi: 'buổi biểu diễn', ex: 'During the performance, an orchestra plays folk music.' },
+  { w: 'portrait', ipa: '/ˈpɔːtreɪt/', pos: 'n', vi: 'bức chân dung', ex: 'She painted a portrait of her grandfather.' },
+  { w: 'gallery', ipa: '/ˈɡæləri/', pos: 'n', vi: 'phòng trưng bày, triển lãm', ex: 'This painting is in the National Gallery.' },
+  { w: 'cello', ipa: '/ˈtʃeləʊ/', pos: 'n', vi: 'đàn xen-lô (trung hồ cầm)', ex: 'The cello is a musical instrument, like the guitar.' },
+  { w: 'flour', ipa: '/ˈflaʊə(r)/', pos: 'n', vi: 'bột mì', ex: 'How much flour do we need for pancakes?' },
+  { w: 'broth', ipa: '/brɒθ/', pos: 'n', vi: 'nước dùng, nước lèo', ex: 'Beef bones are stewed so the broth tastes rich.' },
+  { w: 'tofu', ipa: '/ˈtəʊfuː/', pos: 'n', vi: 'đậu phụ', ex: 'Eating tofu is good for your health.' },
+  { w: 'omelette', ipa: '/ˈɒmlət/', pos: 'n', vi: 'trứng tráng', ex: 'Making a simple omelette is quick and easy.' },
+  { w: 'balanced diet', ipa: '/ˈbælənst ˈdaɪət/', pos: 'n.p', vi: 'chế độ ăn cân bằng', ex: 'Eating a balanced diet gives you energy.' },
+  { w: 'science lab', ipa: '/ˈsaɪəns læb/', pos: 'n.p', vi: 'phòng thí nghiệm khoa học', ex: 'Students do experiments in the science lab.' },
+  { w: 'entrance exam', ipa: '/ˈentrəns ɪɡˈzæm/', pos: 'n.p', vi: 'kì thi tuyển sinh đầu vào', ex: 'Students have to pass a difficult entrance exam.' },
+  { w: 'midterm', ipa: '/ˌmɪdˈtɜːm/', pos: 'adj', vi: 'giữa học kì', ex: 'The midterm test takes place in November.' },
+  { w: 'outdoor', ipa: '/ˈaʊtdɔː(r)/', pos: 'adj', vi: 'ngoài trời', ex: 'The school organizes many exciting outdoor activities.' }
+];
+
+// 20 Fixed Collocations & Phrases extracted from the study guide
+const COLLOCATIONS_20 = [
+  { p: 'be different from', ipa: '/bi ˈdɪfrənt frəm/', vi: 'khác với', ex: 'Pop music is quite different from folk music.' },
+  { p: 'pick up litter', ipa: '/pɪk ʌp ˈlɪtə(r)/', vi: 'nhặt rác', ex: 'Volunteers picked up litter in the park.' },
+  { p: 'take place', ipa: '/teɪk pleɪs/', vi: 'diễn ra', ex: 'The midterm test takes place in November.' },
+  { p: 'in one’s free time', ipa: '/ɪn wʌnz friː taɪm/', vi: 'vào thời gian rảnh', ex: 'She loves collecting coins in her free time.' },
+  { p: 'donate something to someone', ipa: '/dəʊˈneɪt ... tuː .../', vi: 'quyên góp cái gì cho ai', ex: 'We donated warm clothes to poor children.' },
+  { p: 'be good for', ipa: '/bi ɡʊd fɔː(r)/', vi: 'tốt cho', ex: 'Eating coloured vegetables is good for your eyes.' },
+  { p: 'be popular with', ipa: '/bi ˈpɒpjələ(r) wɪð/', vi: 'phổ biến, được ưa chuộng bởi', ex: 'Water puppetry is popular with foreign tourists.' },
+  { p: 'skip breakfast', ipa: '/skɪp ˈbrekfəst/', vi: 'bỏ bữa sáng', ex: 'Never skip breakfast because it gives you energy.' },
+  { p: 'stay healthy', ipa: '/steɪ ˈhelθi/', vi: 'duy trì sức khỏe tốt', ex: 'Eat fresh vegetables to stay healthy.' },
+  { p: 'put on weight', ipa: '/pʊt ɒn weɪt/', vi: 'tăng cân', ex: 'Jogging helps you avoid putting on weight.' },
+  { p: 'keep fit', ipa: '/kiːp fɪt/', vi: 'giữ dáng, khỏe mạnh', ex: 'Swimming for 30 minutes helps you keep fit.' },
+  { p: 'be made of', ipa: '/bi meɪd əv/', vi: 'được làm bằng (chất liệu)', ex: 'The puppets are made of wood.' },
+  { p: 'on the bank of', ipa: '/ɒn ðə bæŋk əv/', vi: 'trên bờ (sông)', ex: 'Quoc Hoc - Hue is on the bank of the Huong River.' },
+  { p: 'on the second floor', ipa: '/ɒn ðə ˈsekənd flɔː(r)/', vi: 'ở tầng hai', ex: 'The science lab is on the second floor.' },
+  { p: 'do experiments', ipa: '/duː ɪkˈsperɪmənts/', vi: 'làm thí nghiệm', ex: 'Students do experiments in Physics and Chemistry.' },
+  { p: 'do morning exercise', ipa: '/duː ˈmɔːnɪŋ ˈeksəsaɪz/', vi: 'tập thể dục buổi sáng', ex: 'The students do morning exercise at 7:00 a.m.' },
+  { p: 'a slice of bread', ipa: '/ə slaɪs əv bred/', vi: 'một lát bánh mì', ex: 'Serve the omelette with a slice of bread.' },
+  { p: 'a teaspoon of', ipa: '/ə ˈtiːspuːn əv/', vi: 'một thìa cà phê (lượng)', ex: 'Add a teaspoon of lime juice to pho.' },
+  { p: 'at break time', ipa: '/æt breɪk taɪm/', vi: 'vào giờ ra chơi', ex: 'Students read books in the library at break time.' },
+  { p: 'avoid + V-ing', ipa: '/əˈvɔɪd/', vi: 'tránh làm điều gì đó', ex: 'Use suncream to avoid getting sunburn.' }
+];
+
+// Practice Quizzes (3 x 20 = 60 MCQs)
+const VOCAB_QUIZ_20 = [
+  { id: 'VQ1', prompt: `Reading in _____ light can harm your eyes.`, options: [{k:'A',text:`bright`},{k:'B',text:`dim`},{k:'C',text:`sunny`},{k:'D',text:`clear`}], ans: 'B', explain: `"dim light" = ánh sáng mờ, thiếu sáng.` },
+  { id: 'VQ2', prompt: `Van Cao was a famous Vietnamese _____ who wrote the national anthem.`, options: [{k:'A',text:`painter`},{k:'B',text:`composer`},{k:'C',text:`actor`},{k:'D',text:`volunteer`}], ans: 'B', explain: `"composer" = nhà soạn nhạc.` },
+  { id: 'VQ3', prompt: `Students do Physics and Chemistry experiments in the _____.`, options: [{k:'A',text:`canteen`},{k:'B',text:`playground`},{k:'C',text:`science lab`},{k:'D',text:`art room`}], ans: 'C', explain: `"science lab" = phòng thí nghiệm khoa học.` },
+  { id: 'VQ4', prompt: `Nam enjoys building dollhouses from _____ in his free time.`, options: [{k:'A',text:`cardboard`},{k:'B',text:`broth`},{k:'C',text:`acne`},{k:'D',text:`flour`}], ans: 'A', explain: `"cardboard" = bìa cứng.` },
+  { id: 'VQ5', prompt: `You should wear a hat and use suncream to prevent _____.`, options: [{k:'A',text:`flu`},{k:'B',text:`sunburn`},{k:'C',text:`orphanage`},{k:'D',text:`vision`}], ans: 'B', explain: `"sunburn" = cháy nắng.` },
+  { id: 'VQ6', prompt: `To enter this famous school, candidates must pass a difficult _____.`, options: [{k:'A',text:`midterm`},{k:'B',text:`entrance exam`},{k:'C',text:`performance`},{k:'D',text:`leisure`}], ans: 'B', explain: `"entrance exam" = kì thi tuyển sinh đầu vào.` },
+  { id: 'VQ7', prompt: `Use lip balm in cold weather to avoid getting _____.`, options: [{k:'A',text:`chapped lips`},{k:'B',text:`dollhouse`},{k:'C',text:`portrait`},{k:'D',text:`litter`}], ans: 'A', explain: `"chapped lips" = môi nứt nẻ.` },
+  { id: 'VQ8', prompt: `Our class visited an _____ to give old books and toys to children without parents.`, options: [{k:'A',text:`gallery`},{k:'B',text:`orphanage`},{k:'C',text:`omelette`},{k:'D',text:`cello`}], ans: 'B', explain: `"orphanage" = trại trẻ mồ côi.` },
+  { id: 'VQ9', prompt: `Washing your face regularly helps prevent skin problems like _____.`, options: [{k:'A',text:`acne`},{k:'B',text:`tofu`},{k:'C',text:`broth`},{k:'D',text:`composer`}], ans: 'A', explain: `"acne" = mụn trứng cá.` },
+  { id: 'VQ10', prompt: `The _____ of beef pho tastes sweet because the bones are stewed for hours.`, options: [{k:'A',text:`flour`},{k:'B',text:`broth`},{k:'C',text:`cardboard`},{k:'D',text:`vision`}], ans: 'B', explain: `"broth" = nước dùng.` },
+  { id: 'VQ11', prompt: `The _____ is a large string musical instrument, played while sitting.`, options: [{k:'A',text:`cello`},{k:'B',text:`portrait`},{k:'C',text:`gallery`},{k:'D',text:`litter`}], ans: 'A', explain: `"cello" = đàn xen-lô.` },
+  { id: 'VQ12', prompt: `Last summer, we _____ street children in English.`, options: [{k:'A',text:`measured`},{k:'B',text:`tutored`},{k:'C',text:`skipped`},{k:'D',text:`painted`}], ans: 'B', explain: `"tutor" = dạy kèm.` },
+  { id: 'VQ13', prompt: `Eating _____ and fresh vegetables is great for a vegetarian diet.`, options: [{k:'A',text:`tofu`},{k:'B',text:`sunburn`},{k:'C',text:`acne`},{k:'D',text:`exam`}], ans: 'A', explain: `"tofu" = đậu phụ.` },
+  { id: 'VQ14', prompt: `The museum displayed a _____ of the king in the main hall.`, options: [{k:'A',text:`omelette`},{k:'B',text:`portrait`},{k:'C',text:`flour`},{k:'D',text:`litter`}], ans: 'B', explain: `"portrait" = bức chân dung.` },
+  { id: 'VQ15', prompt: `The school organizes _____ activities like tree planting and sports.`, options: [{k:'A',text:`dim`},{k:'B',text:`outdoor`},{k:'C',text:`chapped`},{k:'D',text:`midterm`}], ans: 'B', explain: `"outdoor activities" = các hoạt động ngoài trời.` },
+  { id: 'VQ16', prompt: `_____ is a traditional Vietnamese art form performed in a pool of water.`, options: [{k:'A',text:`Water puppetry`},{k:'B',text:`Nursing home`},{k:'C',text:`Balanced diet`},{k:'D',text:`Science lab`}], ans: 'A', explain: `"Water puppetry" = múa rối nước.` },
+  { id: 'VQ17', prompt: `Please put the rubbish in the bin; do not drop _____ in the park.`, options: [{k:'A',text:`leisure`},{k:'B',text:`litter`},{k:'C',text:`broth`},{k:'D',text:`flour`}], ans: 'B', explain: `"litter" = rác thải.` },
+  { id: 'VQ18', prompt: `A _____ includes coloured vegetables, fruit, protein, and enough water.`, options: [{k:'A',text:`balanced diet`},{k:'B',text:`nursing home`},{k:'C',text:`gallery`},{k:'D',text:`performance`}], ans: 'A', explain: `"balanced diet" = chế độ ăn cân bằng.` },
+  { id: 'VQ19', prompt: `Elderly people at the _____ were very happy when students visited them.`, options: [{k:'A',text:`orphanage`},{k:'B',text:`nursing home`},{k:'C',text:`science lab`},{k:'D',text:`dollhouse`}], ans: 'B', explain: `"nursing home" = viện dưỡng lão.` },
+  { id: 'VQ20', prompt: `We need 200 grams of _____ and three eggs to make pancakes.`, options: [{k:'A',text:`flour`},{k:'B',text:`vision`},{k:'C',text:`cello`},{k:'D',text:`leisure`}], ans: 'A', explain: `"flour" = bột mì.` }
+];
+
+const COLLOC_QUIZ_20 = [
+  { id: 'CQ1', prompt: `Traditional folk music is quite different _____ modern pop music.`, options: [{k:'A',text:`with`},{k:'B',text:`from`},{k:'C',text:`for`},{k:'D',text:`at`}], ans: 'B', explain: `Cụm cố định: "be different from" (khác với).` },
+  { id: 'CQ2', prompt: `The volunteers helped _____ litter around the lake yesterday.`, options: [{k:'A',text:`pick up`},{k:'B',text:`put on`},{k:'C',text:`take place`},{k:'D',text:`stay`}], ans: 'A', explain: `"pick up litter" = nhặt rác.` },
+  { id: 'CQ3', prompt: `Our school’s English festival will _____ next Saturday morning.`, options: [{k:'A',text:`keep fit`},{k:'B',text:`take place`},{k:'C',text:`skip`},{k:'D',text:`do`}], ans: 'B', explain: `"take place" = diễn ra.` },
+  { id: 'CQ4', prompt: `Eating coloured vegetables is very good _____ your eyes.`, options: [{k:'A',text:`with`},{k:'B',text:`from`},{k:'C',text:`for`},{k:'D',text:`on`}], ans: 'C', explain: `"be good for" = tốt cho.` },
+  { id: 'CQ5', prompt: `Water puppetry is very popular _____ both locals and foreign tourists.`, options: [{k:'A',text:`with`},{k:'B',text:`for`},{k:'C',text:`of`},{k:'D',text:`in`}], ans: 'A', explain: `"be popular with" = phổ biến, được ưa chuộng bởi.` },
+  { id: 'CQ6', prompt: `Never _____ breakfast if you want to focus well in morning classes.`, options: [{k:'A',text:`donate`},{k:'B',text:`skip`},{k:'C',text:`pick`},{k:'D',text:`avoid`}], ans: 'B', explain: `"skip breakfast" = bỏ bữa sáng.` },
+  { id: 'CQ7', prompt: `Cycling thirty minutes a day helps you avoid putting _____ weight.`, options: [{k:'A',text:`up`},{k:'B',text:`in`},{k:'C',text:`on`},{k:'D',text:`at`}], ans: 'C', explain: `"put on weight" = tăng cân.` },
+  { id: 'CQ8', prompt: `The old puppets are made _____ wood and painted in bright colours.`, options: [{k:'A',text:`of`},{k:'B',text:`on`},{k:'C',text:`for`},{k:'D',text:`with`}], ans: 'A', explain: `"be made of" = được làm bằng (chất liệu).` },
+  { id: 'CQ9', prompt: `Quoc Hoc - Hue is located _____ the bank of the Huong River.`, options: [{k:'A',text:`in`},{k:'B',text:`on`},{k:'C',text:`at`},{k:'D',text:`to`}], ans: 'B', explain: `"on the bank of" = trên bờ sông.` },
+  { id: 'CQ10', prompt: `The computer room is _____ the second floor, next to the library.`, options: [{k:'A',text:`in`},{k:'B',text:`at`},{k:'C',text:`on`},{k:'D',text:`by`}], ans: 'C', explain: `"on the second floor" = ở tầng hai.` },
+  { id: 'CQ11', prompt: `Students _____ experiments in Physics and Chemistry in the lab.`, options: [{k:'A',text:`make`},{k:'B',text:`do`},{k:'C',text:`play`},{k:'D',text:`go`}], ans: 'B', explain: `"do experiments" = làm thí nghiệm.` },
+  { id: 'CQ12', prompt: `Every day, students _____ morning exercise in the schoolyard at 7:00.`, options: [{k:'A',text:`do`},{k:'B',text:`make`},{k:'C',text:`take`},{k:'D',text:`have`}], ans: 'A', explain: `"do morning exercise" = tập thể dục buổi sáng.` },
+  { id: 'CQ13', prompt: `You can serve the hot omelette with _____ of bread.`, options: [{k:'A',text:`a teaspoon`},{k:'B',text:`a slice`},{k:'C',text:`a litre`},{k:'D',text:`a bar`}], ans: 'B', explain: `"a slice of bread" = một lát bánh mì.` },
+  { id: 'CQ14', prompt: `Add _____ of lime juice to your bowl of pho for better flavour.`, options: [{k:'A',text:`a kilo`},{k:'B',text:`a slice`},{k:'C',text:`a teaspoon`},{k:'D',text:`a loaf`}], ans: 'C', explain: `"a teaspoon of lime juice" = một thìa cà phê nước cốt chanh.` },
+  { id: 'CQ15', prompt: `Students often play badminton _____ break time.`, options: [{k:'A',text:`at`},{k:'B',text:`on`},{k:'C',text:`in`},{k:'D',text:`with`}], ans: 'A', explain: `"at break time" = vào giờ ra chơi.` },
+  { id: 'CQ16', prompt: `You should avoid _____ too many sweet soft drinks.`, options: [{k:'A',text:`drink`},{k:'B',text:`to drink`},{k:'C',text:`drinking`},{k:'D',text:`drank`}], ans: 'C', explain: `"avoid + V-ing" = tránh làm việc gì.` },
+  { id: 'CQ17', prompt: `Last winter, our school donated warm clothes _____ poor children.`, options: [{k:'A',text:`for`},{k:'B',text:`to`},{k:'C',text:`with`},{k:'D',text:`from`}], ans: 'B', explain: `"donate sth to sb" = quyên góp cái gì cho ai.` },
+  { id: 'CQ18', prompt: `My grandfather collects stamps _____ his free time.`, options: [{k:'A',text:`at`},{k:'B',text:`on`},{k:'C',text:`in`},{k:'D',text:`of`}], ans: 'C', explain: `"in one's free time" = vào thời gian rảnh.` },
+  { id: 'CQ19', prompt: `Jogging and swimming are great ways to _____ fit.`, options: [{k:'A',text:`keep`},{k:'B',text:`put`},{k:'C',text:`make`},{k:'D',text:`skip`}], ans: 'A', explain: `"keep fit" = giữ dáng, giữ sức khỏe.` },
+  { id: 'CQ20', prompt: `Drink enough water and get enough sleep to _____ healthy.`, options: [{k:'A',text:`stay`},{k:'B',text:`take`},{k:'C',text:`pick`},{k:'D',text:`do`}], ans: 'A', explain: `"stay healthy" = duy trì sức khỏe.` }
+];
+
+const GRAMMAR_QUIZ_20 = [
+  { id: 'GQ1', prompt: `Choose the word whose underlined part is pronounced differently: A. work<u>ed</u>  B. watch<u>ed</u>  C. need<u>ed</u>  D. cook<u>ed</u>`, options: [{k:'A',text:`worked`},{k:'B',text:`watched`},{k:'C',text:`needed`},{k:'D',text:`cooked`}], ans: 'C', explain: `"need" kết thúc bằng /d/ nên "needed" phát âm /ɪd/. Ba từ còn lại phát âm /t/.` },
+  { id: 'GQ2', prompt: `Choose the word whose underlined part is pronounced differently: A. u<u>s</u>ual  B. <u>s</u>ugar  C. lei<u>s</u>ure  D. mea<u>s</u>ure`, options: [{k:'A',text:`usual`},{k:'B',text:`sugar`},{k:'C',text:`leisure`},{k:'D',text:`measure`}], ans: 'B', explain: `"sugar" phát âm /ʃ/, các từ còn lại phát âm /ʒ/.` },
+  { id: 'GQ3', prompt: `My sister enjoys _____ models in her free time.`, options: [{k:'A',text:`make`},{k:'B',text:`to make`},{k:'C',text:`making`},{k:'D',text:`made`}], ans: 'C', explain: `Sau "enjoy" luôn dùng V-ing.` },
+  { id: 'GQ4', prompt: `My brother doesn’t like _____ board games.`, options: [{k:'A',text:`playing`},{k:'B',text:`play`},{k:'C',text:`played`},{k:'D',text:`plays`}], ans: 'A', explain: `Sau "like" dùng V-ing (hoặc to V). Trong 4 đáp án chỉ có "playing" đúng.` },
+  { id: 'GQ5', prompt: `Last Sunday, our club _____ twenty young trees in the park.`, options: [{k:'A',text:`plant`},{k:'B',text:`plants`},{k:'C',text:`planted`},{k:'D',text:`planting`}], ans: 'C', explain: `Dấu hiệu "Last Sunday" → thì quá khứ đơn: planted.` },
+  { id: 'GQ6', prompt: `Did you _____ elderly people at the nursing home last month?`, options: [{k:'A',text:`helped`},{k:'B',text:`helping`},{k:'C',text:`helps`},{k:'D',text:`help`}], ans: 'D', explain: `Đã có trợ động từ "Did" trong câu hỏi quá khứ đơn → động từ nguyên mẫu "help".` },
+  { id: 'GQ7', prompt: `Last summer, they _____ old books to children in remote areas.`, options: [{k:'A',text:`send`},{k:'B',text:`sended`},{k:'C',text:`sent`},{k:'D',text:`sending`}], ans: 'C', explain: `Quá khứ bất quy tắc của "send" là "sent".` },
+  { id: 'GQ8', prompt: `The library opens _____ 7:30 a.m. every weekday.`, options: [{k:'A',text:`in`},{k:'B',text:`on`},{k:'C',text:`at`},{k:'D',text:`for`}], ans: 'C', explain: `Trước giờ cụ thể dùng giới từ "at".` },
+  { id: 'GQ9', prompt: `Quoc Hoc - Hue was founded _____ 1896.`, options: [{k:'A',text:`at`},{k:'B',text:`on`},{k:'C',text:`in`},{k:'D',text:`by`}], ans: 'C', explain: `Trước năm dùng giới từ "in".` },
+  { id: 'GQ10', prompt: `They have an outdoor activity _____ Saturday mornings.`, options: [{k:'A',text:`in`},{k:'B',text:`on`},{k:'C',text:`at`},{k:'D',text:`from`}], ans: 'B', explain: `Có thứ trong tuần ("Saturday mornings") dùng giới từ "on".` },
+  { id: 'GQ11', prompt: `How _____ sugar do we need for this cake?`, options: [{k:'A',text:`many`},{k:'B',text:`much`},{k:'C',text:`some`},{k:'D',text:`any`}], ans: 'B', explain: `"sugar" là danh từ không đếm được → dùng "How much".` },
+  { id: 'GQ12', prompt: `How _____ bottles of water do we need for the picnic?`, options: [{k:'A',text:`much`},{k:'B',text:`many`},{k:'C',text:`some`},{k:'D',text:`lot`}], ans: 'B', explain: `"bottles" đếm được số nhiều → dùng "How many".` },
+  { id: 'GQ13', prompt: `There isn’t _____ butter left in the fridge.`, options: [{k:'A',text:`some`},{k:'B',text:`any`},{k:'C',text:`many`},{k:'D',text:`a`}], ans: 'B', explain: `Câu phủ định với danh từ không đếm được dùng "any".` },
+  { id: 'GQ14', prompt: `Would you like _____ glass of orange juice?`, options: [{k:'A',text:`a`},{k:'B',text:`an`},{k:'C',text:`some`},{k:'D',text:`any`}], ans: 'A', explain: `"glass" là danh từ đếm được số ít → "a glass of...".` },
+  { id: 'GQ15', prompt: `There are _____ of fresh herbs in a bowl of pho.`, options: [{k:'A',text:`a lot`},{k:'B',text:`lots`},{k:'C',text:`many`},{k:'D',text:`much`}], ans: 'B', explain: `Vì có "of" ở sau và không có "a" ở trước → "lots of".` },
+  { id: 'GQ16', prompt: `This concert is not _____ exciting _____ the one last year.`, options: [{k:'A',text:`more – than`},{k:'B',text:`as – as`},{k:'C',text:`different – from`},{k:'D',text:`like – as`}], ans: 'B', explain: `Cấu trúc so sánh không bằng: not + as + adj + as.` },
+  { id: 'GQ17', prompt: `Your painting is _____ colourful as mine.`, options: [{k:'A',text:`as`},{k:'B',text:`so`},{k:'C',text:`like`},{k:'D',text:`from`}], ans: 'A', explain: `So sánh bằng ở câu khẳng định: as + adj + as.` },
+  { id: 'GQ18', prompt: `The cello is a musical instrument, _____ the guitar.`, options: [{k:'A',text:`as`},{k:'B',text:`different`},{k:'C',text:`like`},{k:'D',text:`from`}], ans: 'C', explain: `"like + N" diễn tả sự giống nhau ("giống như cây đàn ghi-ta").` },
+  { id: 'GQ19', prompt: `We should eat less fast food and _____ fresh vegetables.`, options: [{k:'A',text:`fewer`},{k:'B',text:`less`},{k:'C',text:`more`},{k:'D',text:`much`}], ans: 'C', explain: `"more" đi được với cả danh từ đếm được số nhiều ("fresh vegetables") để chỉ lời khuyên ăn nhiều hơn.` },
+  { id: 'GQ20', prompt: `What time _____ the art club open on Sundays?`, options: [{k:'A',text:`do`},{k:'B',text:`does`},{k:'C',text:`is`},{k:'D',text:`are`}], ans: 'B', explain: `Chủ ngữ số ít "the art club" + động từ thường "open" → trợ động từ "does".` }
+];
+
+// ==================== APP STATE ====================
+const appState = {
+  mainArea: 'outline', // 'outline' | 'knowledge'
+  outlineSection: 'all', // 'all' | 'part-a' | ...
+  knowledgeSection: 'vocab', // 'vocab' | 'collocations' | 'grammar'
+  vocabSearch: '',
+  collocSearch: '',
+  answers: {}, // { Q9: { chosen: 'D', isCorrect: true }, Q75: { text: '...', isCorrect: true } }
+  revealed: {} // { Q75: true }
+};
+
+function getAllOutlineQuestionIds() {
+  const ids = [];
+  OUTLINE_SECTIONS.forEach(function(sec) {
+    if (sec.questions) sec.questions.forEach(function(q) { ids.push(q.id); });
+    if (sec.passages) sec.passages.forEach(function(p) {
+      p.questions.forEach(function(q) { ids.push(q.id); });
+    });
+  });
+  return ids;
+}
+
+function getAllPracticeQuestionIds() {
+  const ids = [];
+  VOCAB_QUIZ_20.forEach(function(q) { ids.push(q.id); });
+  COLLOC_QUIZ_20.forEach(function(q) { ids.push(q.id); });
+  GRAMMAR_QUIZ_20.forEach(function(q) { ids.push(q.id); });
+  return ids;
+}
+
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    try {
+      await window.notebookAppApi.setAppState({
+        mainArea: appState.mainArea,
+        outlineSection: appState.outlineSection,
+        knowledgeSection: appState.knowledgeSection,
+        answers: appState.answers,
+        revealed: appState.revealed
+      });
+    } catch (e) {
+      // Safe fallback if host throttles
+    }
+  }
+}
+
+// ==================== SPEECH SYNTHESIS (EN-GB) ====================
+let cachedGbVoice = null;
+function findGbVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  let v = voices.find(function(item) {
+    return item.lang && item.lang.toLowerCase() === 'en-gb' && /daniel|serena|kate|oliver|george|hazel|libby|sonia|ryan|google uk/i.test(item.name);
+  });
+  if (!v) {
+    v = voices.find(function(item) { return item.lang && item.lang.toLowerCase().startsWith('en-gb'); });
+  }
+  if (!v) {
+    v = voices.find(function(item) { return item.lang && item.lang.toLowerCase().startsWith('en'); });
+  }
+  cachedGbVoice = v || null;
+  updateVoiceBadge();
+  return cachedGbVoice;
+}
+
+function updateVoiceBadge() {
+  const badge = document.getElementById('voice-status-badge');
+  if (!badge) return;
+  if (!('speechSynthesis' in window)) {
+    badge.textContent = 'TRÌNH DUYỆT KHÔNG HỖ TRỢ ÂM THANH';
+    return;
+  }
+  if (cachedGbVoice) {
+    badge.textContent = `LOA ANH - ANH: ${cachedGbVoice.name} (${cachedGbVoice.lang})`;
+  } else {
+    badge.textContent = 'LOA ANH - ANH (EN-GB SẴN SÀNG)';
+  }
+}
+
+function speakBritish(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-GB';
+  utter.rate = 0.92;
+  const v = cachedGbVoice || findGbVoice();
+  if (v) utter.voice = v;
+  window.speechSynthesis.speak(utter);
+}
+
+// ==================== NORMALIZATION & GRADING ====================
+function normalizeSentence(str) {
+  return String(str || '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([?.!,])/g, '$1')
+    .replace(/’/g, "'")
+    .toLowerCase();
+}
+
+function findQuestionById(qid) {
+  for (let i = 0; i < OUTLINE_SECTIONS.length; i++) {
+    const sec = OUTLINE_SECTIONS[i];
+    if (sec.questions) {
+      const f = sec.questions.find(function(q) { return q.id === qid; });
+      if (f) return f;
+    }
+    if (sec.passages) {
+      for (let j = 0; j < sec.passages.length; j++) {
+        const f = sec.passages[j].questions.find(function(q) { return q.id === qid; });
+        if (f) return f;
+      }
+    }
+  }
+  const allP = VOCAB_QUIZ_20.concat(COLLOC_QUIZ_20, GRAMMAR_QUIZ_20);
+  return allP.find(function(q) { return q.id === qid; }) || null;
+}
+
+// ==================== EVENT HANDLERS (HOISTED) ====================
+function switchMainArea(area) {
+  appState.mainArea = area;
+  updateUI();
+  saveState();
+}
+
+function selectSection(secId) {
+  if (appState.mainArea === 'outline') {
+    appState.outlineSection = secId;
+  } else {
+    appState.knowledgeSection = secId;
+  }
+  updateUI();
+  saveState();
+}
+
+function answerMcq(qid, letter) {
+  const q = findQuestionById(qid);
+  if (!q) return;
+  const isCorrect = (letter === q.ans);
+  appState.answers[qid] = { chosen: letter, isCorrect: isCorrect };
+  renderRightPane();
+  updateKpis();
+  renderLeftNav();
+  saveState();
+}
+
+function addWordChip(qid, word) {
+  const input = document.getElementById(`input-${qid}`);
+  if (!input) return;
+  const cur = input.value.trim();
+  if (word === '.' || word === '?') {
+    input.value = cur ? `${cur}${word}` : word;
+  } else {
+    input.value = cur ? `${cur} ${word}` : word;
+  }
+  input.focus();
+}
+
+function clearWritingInput(qid) {
+  const input = document.getElementById(`input-${qid}`);
+  if (!input) return;
+  input.value = '';
+  input.focus();
+}
+
+function checkWritingAnswer(qid) {
+  const q = findQuestionById(qid);
+  const input = document.getElementById(`input-${qid}`);
+  if (!q || !input) return;
+  const userText = input.value.trim();
+  const normUser = normalizeSentence(userText);
+  let isCorrect = false;
+  if (normUser.length > 0 && q.answers) {
+    isCorrect = q.answers.some(function(ans) {
+      return normalizeSentence(ans) === normUser;
+    });
+  }
+  appState.answers[qid] = { text: userText, isCorrect: isCorrect };
+  appState.revealed[qid] = true;
+  renderRightPane();
+  updateKpis();
+  renderLeftNav();
+  saveState();
+}
+
+function revealWritingAnswer(qid) {
+  appState.revealed[qid] = true;
+  renderRightPane();
+  saveState();
+}
+
+function onVocabSearch(val) {
+  appState.vocabSearch = val;
+  renderVocabTableOnly();
+}
+
+function onCollocSearch(val) {
+  appState.collocSearch = val;
+  renderCollocTableOnly();
+}
+
+function handleResetProgress(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Bấm lần nữa để xác nhận xóa';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'Đặt lại tiến độ';
+  appState.answers = {};
+  appState.revealed = {};
+  updateUI();
+  saveState();
+}
+
+// ==================== RENDERING ====================
+function updateKpis() {
+  const outlineIds = getAllOutlineQuestionIds();
+  let oDone = 0;
+  let oRight = 0;
+  outlineIds.forEach(function(id) {
+    if (appState.answers[id]) {
+      oDone++;
+      if (appState.answers[id].isCorrect) oRight++;
+    }
+  });
+  const elO = document.getElementById('kpi-outline');
+  const elOAcc = document.getElementById('kpi-outline-acc');
+  if (elO) elO.textContent = `${oDone} / ${outlineIds.length}`;
+  if (elOAcc) {
+    elOAcc.textContent = oDone > 0
+      ? `Đúng ${oRight}/${oDone} câu (${Math.round((oRight / oDone) * 100)}%)`
+      : 'Chưa có câu nào được trả lời';
+  }
+
+  const practiceIds = getAllPracticeQuestionIds();
+  let pDone = 0;
+  let pRight = 0;
+  practiceIds.forEach(function(id) {
+    if (appState.answers[id]) {
+      pDone++;
+      if (appState.answers[id].isCorrect) pRight++;
+    }
+  });
+  const elP = document.getElementById('kpi-practice');
+  const elPAcc = document.getElementById('kpi-practice-acc');
+  if (elP) elP.textContent = `${pDone} / ${practiceIds.length}`;
+  if (elPAcc) {
+    elPAcc.textContent = pDone > 0
+      ? `Đúng ${pRight}/${pDone} câu (${Math.round((pRight / pDone) * 100)}%)`
+      : 'Gồm 3 bộ × 20 câu trắc nghiệm';
+  }
+}
+
+function countSectionDone(sec) {
+  const ids = [];
+  if (sec.questions) sec.questions.forEach(function(q) { ids.push(q.id); });
+  if (sec.passages) sec.passages.forEach(function(p) {
+    p.questions.forEach(function(q) { ids.push(q.id); });
+  });
+  if (!ids.length) return '';
+  let done = 0;
+  ids.forEach(function(id) { if (appState.answers[id]) done++; });
+  return `${done}/${ids.length}`;
+}
+
+function countQuizDone(list) {
+  let done = 0;
+  list.forEach(function(q) { if (appState.answers[q.id]) done++; });
+  return `${done}/${list.length}`;
+}
+
+function renderLeftNav() {
+  const container = document.getElementById('left-nav-container');
+  const mobileSel = document.getElementById('mobile-section-select');
+  if (!container) return;
+
+  if (appState.mainArea === 'outline') {
+    const allIds = getAllOutlineQuestionIds();
+    let totalDone = 0;
+    allIds.forEach(function(id) { if (appState.answers[id]) totalDone++; });
+
+    let html = `<div class="nav-group-label">A. Đề cương gốc</div><ul class="nav-list">`;
+    html += `<li><button type="button" class="nav-item-btn ${appState.outlineSection === 'all' ? 'is-current' : ''}" onclick="selectSection('all')"><span>Tất cả các phần (Q1–Q100)</span><span class="nav-item-meta">${totalDone}/${allIds.length}</span></button></li>`;
+    OUTLINE_SECTIONS.forEach(function(sec) {
+      const meta = countSectionDone(sec);
+      html += `<li><button type="button" class="nav-item-btn ${appState.outlineSection === sec.id ? 'is-current' : ''}" onclick="selectSection('${sec.id}')"><span>${sec.shortTitle}</span><span class="nav-item-meta">${meta || 'SGK'}</span></button></li>`;
+    });
+    html += `</ul>`;
+    container.innerHTML = html;
+
+    if (mobileSel) {
+      let opts = `<option value="all" ${appState.outlineSection === 'all' ? 'selected' : ''}>Tất cả các phần (Q1–Q100)</option>`;
+      OUTLINE_SECTIONS.forEach(function(sec) {
+        opts += `<option value="${sec.id}" ${appState.outlineSection === sec.id ? 'selected' : ''}>${sec.shortTitle}</option>`;
+      });
+      mobileSel.innerHTML = opts;
+    }
+  } else {
+    const kItems = [
+      { id: 'vocab', label: '1. 30 Từ vựng + 20 câu thực hành', meta: countQuizDone(VOCAB_QUIZ_20) },
+      { id: 'collocations', label: '2. 20 Cụm từ cố định + 20 câu thực hành', meta: countQuizDone(COLLOC_QUIZ_20) },
+      { id: 'grammar', label: '3. Mẫu câu & Ngữ pháp + 20 câu thực hành', meta: countQuizDone(GRAMMAR_QUIZ_20) }
+    ];
+    let html = `<div class="nav-group-label">B. Kiến thức cần ghi nhớ</div><ul class="nav-list">`;
+    kItems.forEach(function(item) {
+      html += `<li><button type="button" class="nav-item-btn ${appState.knowledgeSection === item.id ? 'is-current' : ''}" onclick="selectSection('${item.id}')"><span>${item.label}</span><span class="nav-item-meta">${item.meta}</span></button></li>`;
+    });
+    html += `</ul>`;
+    container.innerHTML = html;
+
+    if (mobileSel) {
+      mobileSel.innerHTML = kItems.map(function(item) {
+        return `<option value="${item.id}" ${appState.knowledgeSection === item.id ? 'selected' : ''}>${item.label}</option>`;
+      }).join('');
+    }
+  }
+}
+
+function renderMcqQuestionHtml(q) {
+  const ansState = appState.answers[q.id];
+  let subHtml = '';
+  if (q.sublines && q.sublines.length) {
+    subHtml = `<div class="q-sublines">${q.sublines.map(function(line) { return `<div>${line}</div>`; }).join('')}</div>`;
+  }
+  const optsHtml = q.options.map(function(opt) {
+    let cls = 'opt-btn';
+    if (ansState) {
+      if (opt.k === q.ans) cls += ' is-correct';
+      else if (opt.k === ansState.chosen && !ansState.isCorrect) cls += ' is-wrong';
+    }
+    const labelContent = opt.html ? opt.html : opt.text;
+    return `<button type="button" class="${cls}" onclick="answerMcq('${q.id}', '${opt.k}')"><span class="opt-letter">${opt.k}</span><span>${labelContent}</span></button>`;
+  }).join('');
+
+  let fbHtml = '';
+  if (ansState) {
+    const statusCls = ansState.isCorrect ? 'ok' : 'err';
+    const boxCls = ansState.isCorrect ? 'is-correct' : 'is-wrong';
+    const statusText = ansState.isCorrect
+      ? `Chính xác! Đáp án đúng là ${q.ans}.`
+      : `Chưa chính xác (bạn chọn ${ansState.chosen}). Đáp án đúng là ${q.ans}.`;
+    fbHtml = `
+      <div class="feedback-panel ${boxCls}">
+        <div class="feedback-status ${statusCls}">${statusText}</div>
+        <p class="feedback-explain"><strong>Giải thích:</strong> ${q.explain}</p>
+      </div>`;
+  }
+
+  return `
+    <article class="q-card" id="card-${q.id}">
+      <div class="q-header">
+        <p class="q-prompt"><span class="q-num">${q.id}.</span> ${q.prompt}</p>
+      </div>
+      ${subHtml}
+      <div class="options-grid">${optsHtml}</div>
+      ${fbHtml}
+    </article>`;
+}
+
+function renderWritingQuestionHtml(q, isRearrange) {
+  const ansState = appState.answers[q.id];
+  const isRevealed = !!appState.revealed[q.id];
+  const currentText = ansState && typeof ansState.text === 'string' ? ansState.text : '';
+  const escapedVal = currentText.replace(/"/g, '&quot;');
+
+  let chipsHtml = '';
+  if (isRearrange && q.chips) {
+    chipsHtml = `
+      <div class="chip-bank" aria-label="Thẻ từ gợi ý">
+        ${q.chips.map(function(ch, idx) {
+          const safeArg = ch.replace(/'/g, "\\'");
+          return `<button type="button" class="word-chip" onclick="addWordChip('${q.id}', '${safeArg}')">${ch}</button>`;
+        }).join('')}
+      </div>`;
+  }
+
+  let fbHtml = '';
+  if (ansState || isRevealed) {
+    let boxCls = '';
+    let statusHtml = '';
+    if (ansState) {
+      boxCls = ansState.isCorrect ? 'is-correct' : 'is-wrong';
+      statusHtml = ansState.isCorrect
+        ? `<div class="feedback-status ok">Chính xác! Câu của bạn hoàn toàn chuẩn.</div>`
+        : `<div class="feedback-status err">Chưa khớp hoàn toàn. Hãy đối chiếu với đáp án mẫu bên dưới.</div>`;
+    } else {
+      statusHtml = `<div class="feedback-status">Đáp án tham khảo:</div>`;
+    }
+    fbHtml = `
+      <div class="feedback-panel ${boxCls}">
+        ${statusHtml}
+        <p class="feedback-explain"><strong>Đáp án đúng:</strong> ${q.answers[0]}</p>
+        <p class="feedback-explain"><strong>Giải thích:</strong> ${q.explain}</p>
+      </div>`;
+  }
+
+  return `
+    <article class="q-card" id="card-${q.id}">
+      <div class="q-header">
+        <p class="q-prompt"><span class="q-num">${q.id}.</span> ${q.prompt}</p>
+      </div>
+      <div class="writing-box">
+        <label class="field-label" for="input-${q.id}">Câu trả lời của bạn:</label>
+        <input type="text" class="text-input" id="input-${q.id}" value="${escapedVal}" placeholder="Nhập câu tiếng Anh hoàn chỉnh..." onkeydown="if(event.key==='Enter'){checkWritingAnswer('${q.id}')}">
+        ${chipsHtml}
+        <div class="writing-actions">
+          <button type="button" class="button button--sm" onclick="checkWritingAnswer('${q.id}')">Kiểm tra đáp án</button>
+          <button type="button" class="button button--secondary button--sm" onclick="revealWritingAnswer('${q.id}')">Xem đáp án &amp; giải thích</button>
+          ${isRearrange ? `<button type="button" class="button button--secondary button--sm" onclick="clearWritingInput('${q.id}')">Xóa chữ</button>` : ''}
+        </div>
+      </div>
+      ${fbHtml}
+    </article>`;
+}
+
+function renderOutlineSectionBlock(sec) {
+  let bodyHtml = '';
+  if (sec.type === 'info') {
+    bodyHtml = `
+      <div class="inset">
+        <div class="passage-title">Hướng dẫn ôn tập phần Nghe</div>
+        <p class="passage-body">${sec.note}</p>
+      </div>`;
+  } else if (sec.type === 'mcq') {
+    bodyHtml = `<div class="question-list">${sec.questions.map(renderMcqQuestionHtml).join('')}</div>`;
+  } else if (sec.type === 'cloze' || sec.type === 'reading') {
+    bodyHtml = sec.passages.map(function(p) {
+      return `
+        <div class="inset">
+          <div class="passage-title">${p.title}</div>
+          <div class="passage-body">${p.text}</div>
+        </div>
+        <div class="question-list">${p.questions.map(renderMcqQuestionHtml).join('')}</div>`;
+    }).join('');
+  } else if (sec.type === 'rearrange' || sec.type === 'prompts') {
+    const isRearrange = sec.type === 'rearrange';
+    bodyHtml = `<div class="question-list">${sec.questions.map(function(q) {
+      return renderWritingQuestionHtml(q, isRearrange);
+    }).join('')}</div>`;
+  }
+
+  return `
+    <section class="section-block" id="sec-${sec.id}">
+      <div class="section-heading-row">
+        <h2 class="section-title"><span class="step-badge">${sec.code}</span> <span>${sec.title}</span></h2>
+      </div>
+      <p class="section-desc">${sec.desc}</p>
+      ${bodyHtml}
+    </section>`;
+}
+
+function speakerSvg() {
+  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+}
+
+function buildVocabRowsHtml() {
+  const q = appState.vocabSearch.trim().toLowerCase();
+  const list = VOCAB_30.filter(function(item) {
+    return !q || item.w.toLowerCase().includes(q) || item.vi.toLowerCase().includes(q);
+  });
+  if (!list.length) {
+    return `<tr><td colspan="5">Không tìm thấy từ vựng phù hợp với từ khóa "${appState.vocabSearch}".</td></tr>`;
+  }
+  return list.map(function(item, idx) {
+    const safeW = item.w.replace(/'/g, "\\'");
+    const origIdx = VOCAB_30.indexOf(item) + 1;
+    return `
+      <tr>
+        <td><strong>${origIdx}</strong></td>
+        <td>
+          <div class="word-head">${item.w} <span class="ipa-text">(${item.pos})</span></div>
+          <div class="ipa-text">${item.ipa}</div>
+        </td>
+        <td>
+          <button type="button" class="audio-btn" onclick="speakBritish('${safeW}')" aria-label="Nghe phát âm ${item.w} giọng Anh Anh">${speakerSvg()} Nghe UK</button>
+        </td>
+        <td>${item.vi}</td>
+        <td>${item.ex}</td>
+      </tr>`;
+  }).join('');
+}
+
+function buildCollocRowsHtml() {
+  const q = appState.collocSearch.trim().toLowerCase();
+  const list = COLLOCATIONS_20.filter(function(item) {
+    return !q || item.p.toLowerCase().includes(q) || item.vi.toLowerCase().includes(q);
+  });
+  if (!list.length) {
+    return `<tr><td colspan="5">Không tìm thấy cụm từ phù hợp với từ khóa "${appState.collocSearch}".</td></tr>`;
+  }
+  return list.map(function(item) {
+    const speakPhrase = item.p.replace(/\+/g, '').replace(/someone/g, 'somebody').replace(/one’s/g, 'your').replace(/'/g, "\\'");
+    const origIdx = COLLOCATIONS_20.indexOf(item) + 1;
+    return `
+      <tr>
+        <td><strong>${origIdx}</strong></td>
+        <td>
+          <div class="word-head">${item.p}</div>
+          <div class="ipa-text">${item.ipa}</div>
+        </td>
+        <td>
+          <button type="button" class="audio-btn" onclick="speakBritish('${speakPhrase}')" aria-label="Nghe phát âm ${item.p} giọng Anh Anh">${speakerSvg()} Nghe UK</button>
+        </td>
+        <td>${item.vi}</td>
+        <td>${item.ex}</td>
+      </tr>`;
+  }).join('');
+}
+
+function renderVocabTableOnly() {
+  const tbody = document.querySelector('[data-role="vocab-tbody"]');
+  if (tbody) tbody.innerHTML = buildVocabRowsHtml();
+}
+
+function renderCollocTableOnly() {
+  const tbody = document.querySelector('[data-role="colloc-tbody"]');
+  if (tbody) tbody.innerHTML = buildCollocRowsHtml();
+}
+
+function renderKnowledgeContent() {
+  if (appState.knowledgeSection === 'vocab') {
+    return `
+      <section class="section-block">
+        <div class="section-heading-row">
+          <h2 class="section-title"><span class="step-badge">1</span> <span>30 Từ vựng trọng tâm (Phát âm Anh – Anh)</span></h2>
+          <span class="status-tag">TRÍCH TỪ ĐỀ CƯƠNG</span>
+        </div>
+        <p class="section-desc">Tổng hợp 30 từ vựng cốt lõi xuất hiện xuyên suốt 100 câu đề cương. Bấm nút <strong>Nghe UK</strong> để nghe phát âm chuẩn giọng Anh – Anh (en-GB).</p>
+        <div class="search-bar-row">
+          <div class="search-group">
+            <label for="vocab-search-input" class="field-label">Lọc nhanh từ vựng (tiếng Anh hoặc tiếng Việt):</label>
+            <input type="text" id="vocab-search-input" class="text-input" value="${appState.vocabSearch.replace(/"/g, '&quot;')}" placeholder="Ví dụ: cardboard, mụn, thí nghiệm..." oninput="onVocabSearch(this.value)">
+          </div>
+        </div>
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Từ vựng &amp; IPA</th>
+                <th>Phát âm (UK)</th>
+                <th>Nghĩa tiếng Việt</th>
+                <th>Ví dụ trong ngữ cảnh</th>
+              </tr>
+            </thead>
+            <tbody data-role="vocab-tbody">${buildVocabRowsHtml()}</tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-heading-row">
+          <h2 class="section-title"><span class="step-badge">TH</span> <span>Thực hành Từ vựng (20 câu trắc nghiệm)</span></h2>
+          <span class="status-tag">TỰ ĐỘNG CHẤM ĐIỂM</span>
+        </div>
+        <p class="section-desc">Chọn đáp án đúng A, B, C hoặc D để kiểm tra ngay kết quả và lời giải thích chi tiết.</p>
+        <div class="question-list">${VOCAB_QUIZ_20.map(renderMcqQuestionHtml).join('')}</div>
+      </section>`;
+  }
+
+  if (appState.knowledgeSection === 'collocations') {
+    return `
+      <section class="section-block">
+        <div class="section-heading-row">
+          <h2 class="section-title"><span class="step-badge">2</span> <span>20 Cụm từ cố định (Collocations &amp; Giới từ)</span></h2>
+          <span class="status-tag">TRÍCH TỪ ĐỀ CƯƠNG</span>
+        </div>
+        <p class="section-desc">20 cụm từ, cấu trúc đi kèm giới từ và cụm lượng từ hay gặp nhất trong đề thi học kì 1. Bấm <strong>Nghe UK</strong> để luyện nghe giọng Anh – Anh.</p>
+        <div class="search-bar-row">
+          <div class="search-group">
+            <label for="colloc-search-input" class="field-label">Lọc nhanh cụm từ cố định:</label>
+            <input type="text" id="colloc-search-input" class="text-input" value="${appState.collocSearch.replace(/"/g, '&quot;')}" placeholder="Ví dụ: different, breakfast, bank..." oninput="onCollocSearch(this.value)">
+          </div>
+        </div>
+        <div class="hb-table-wrap">
+          <table class="hb-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Cụm từ cố định &amp; IPA</th>
+                <th>Phát âm (UK)</th>
+                <th>Nghĩa tiếng Việt</th>
+                <th>Ví dụ minh họa</th>
+              </tr>
+            </thead>
+            <tbody data-role="colloc-tbody">${buildCollocRowsHtml()}</tbody>
+          </table>
+        </div>
+      </section>
+      <section class="section-block">
+        <div class="section-heading-row">
+          <h2 class="section-title"><span class="step-badge">TH</span> <span>Thực hành Cụm từ cố định (20 câu trắc nghiệm)</span></h2>
+          <span class="status-tag">TỰ ĐỘNG CHẤM ĐIỂM</span>
+        </div>
+        <p class="section-desc">Luyện tập chọn đúng giới từ, động từ kết hợp và đơn vị đo lường.</p>
+        <div class="question-list">${COLLOC_QUIZ_20.map(renderMcqQuestionHtml).join('')}</div>
+      </section>`;
+  }
+
+  // Grammar & Sentence Patterns
+  return `
+    <section class="section-block">
+      <div class="section-heading-row">
+        <h2 class="section-title"><span class="step-badge">3</span> <span>Mẫu câu &amp; Ngữ pháp trọng tâm cần ghi nhớ</span></h2>
+        <span class="status-tag">TỔNG HỢP HK1</span>
+      </div>
+      <p class="section-desc">Hệ thống toàn bộ 8 chuyên đề ngữ pháp – phát âm xuất hiện trong đề cương Q9–Q100.</p>
+      <div class="grammar-grid">
+        <div class="grammar-block">
+          <h3>1. Phát âm đuôi -ed &amp; cặp âm /ʃ/ – /ʒ/, /ə/ – /ɜː/, /f/ – /v/</h3>
+          <div class="formula-line">-ed: /ɪd/ (sau t, d) | /t/ (k, p, f, s, ʃ, tʃ) | /d/ (còn lại)</div>
+          <ul>
+            <li><strong>/ʃ/ vs /ʒ/:</strong> <em>sure, sugar</em> (/ʃ/) ≠ <em>vision, decision, measure, usual, leisure, treasure</em> (/ʒ/).</li>
+            <li><strong>/ɜː/ vs /ə/:</strong> <em>prefer</em> (/ɜː/ có trọng âm) ≠ <em>teacher, worker, farmer</em> (/ə/).</li>
+            <li><strong>/f/ vs /v/:</strong> <em>fat, fruit, flu</em> (/f/) ≠ <em>of</em> (/v/).</li>
+          </ul>
+        </div>
+        <div class="grammar-block">
+          <h3>2. Động từ chỉ sự yêu thích (Verbs of liking)</h3>
+          <div class="formula-line">like / love / enjoy + V-ing</div>
+          <ul>
+            <li><strong>enjoy</strong> chỉ đi với <strong>V-ing</strong> (enjoy making, enjoy working, enjoy watching).</li>
+            <li><strong>love / like</strong> dùng phổ biến với V-ing (love collecting, love doing judo).</li>
+            <li>Danh động từ làm chủ ngữ chia số ít: <em>Eating tofu is good for your health.</em></li>
+          </ul>
+        </div>
+        <div class="grammar-block">
+          <h3>3. Thì Quá khứ đơn (Past Simple)</h3>
+          <div class="formula-line">(+) S + V2/V-ed &nbsp;|&nbsp; (?) Did + S + V(nguyên mẫu)?</div>
+          <ul>
+            <li>Dấu hiệu: <em>yesterday, last summer, last month, last Sunday, last weekend, in 1896</em>.</li>
+            <li>Bất quy tắc cần nhớ: <em>send → sent</em> (không dùng sended).</li>
+            <li>Động từ có quy tắc: <em>collect → collected, pick → picked, plant → planted, donate → donated, tutor → tutored</em>.</li>
+          </ul>
+        </div>
+        <div class="grammar-block">
+          <h3>4. Thì Hiện tại đơn với lịch trình &amp; thói quen</h3>
+          <div class="formula-line">S(số ít) + V(s/es) &nbsp;|&nbsp; What time does + S + V?</div>
+          <ul>
+            <li>Diễn tả giờ mở cửa, lịch học: <em>Our school library opens at 7:30 a.m.</em></li>
+            <li>Trạng từ tần suất (<em>always, usually, often</em>) đứng trước động từ thường.</li>
+          </ul>
+        </div>
+        <div class="grammar-block">
+          <h3>5. Giới từ chỉ thời gian &amp; địa điểm (in / on / at)</h3>
+          <div class="formula-line">in (tháng, mùa, năm, thế kỉ) | on (ngày, thứ, tầng, đường, bờ sông) | at (giờ, break time, weekend)</div>
+          <ul>
+            <li><strong>in:</strong> in November, in autumn, in 1896, in the 11th century, in the park / schoolyard.</li>
+            <li><strong>on:</strong> on a quiet street, on the bank of, on the second floor, on Saturday mornings.</li>
+            <li><strong>at:</strong> at 7:30 a.m., at break time, at the weekend.</li>
+          </ul>
+        </div>
+        <div class="grammar-block">
+          <h3>6. Lượng từ &amp; Từ hạn định (Quantifiers)</h3>
+          <div class="formula-line">How much + N(kđđ) &nbsp;|&nbsp; How many + N(đếm được số nhiều)</div>
+          <ul>
+            <li><strong>some</strong> (câu khẳng định / lời mời) vs <strong>any</strong> (câu phủ định / câu hỏi).</li>
+            <li><strong>a lot of = lots of</strong> + N(đếm được/không đếm được).</li>
+            <li><strong>a / an</strong> + N đếm được số ít (<em>a glass of juice, a slice of bread, a teaspoon of lime juice</em>).</li>
+            <li><strong>more / less / fewer:</strong> <em>less fast food, more fresh vegetables</em>.</li>
+          </ul>
+        </div>
+        <div class="grammar-block">
+          <h3>7. Câu so sánh (Comparisons)</h3>
+          <div class="formula-line">(not) as + adj + as &nbsp;|&nbsp; be different from &nbsp;|&nbsp; like + N</div>
+          <ul>
+            <li>So sánh bằng / không bằng: <em>Your painting is as colourful as mine. / This concert is not as exciting as...</em></li>
+            <li>Khác biệt: <em>Pop music is quite different from folk music.</em></li>
+            <li>Tương đồng: <em>The cello is a musical instrument, like the guitar.</em></li>
+          </ul>
+        </div>
+        <div class="grammar-block">
+          <h3>8. Lời khuyên sức khỏe (should / avoid)</h3>
+          <div class="formula-line">S + should + V(nguyên mẫu) &nbsp;|&nbsp; avoid + V-ing</div>
+          <ul>
+            <li><em>You should wash your hands before meals.</em></li>
+            <li><em>Use suncream to avoid getting sunburn.</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section-block">
+      <div class="section-heading-row">
+        <h2 class="section-title"><span class="step-badge">TH</span> <span>Thực hành Ngữ pháp &amp; Mẫu câu (20 câu trắc nghiệm)</span></h2>
+        <span class="status-tag">TỰ ĐỘNG CHẤM ĐIỂM</span>
+      </div>
+      <p class="section-desc">20 câu trắc nghiệm tổng hợp giúp củng cố toàn bộ 8 chủ điểm ngữ pháp và phát âm vừa học.</p>
+      <div class="question-list">${GRAMMAR_QUIZ_20.map(renderMcqQuestionHtml).join('')}</div>
+    </section>`;
+}
+
+function renderRightPane() {
+  const pane = document.getElementById('right-content-pane');
+  if (!pane) return;
+  if (appState.mainArea === 'outline') {
+    const sectionsToShow = appState.outlineSection === 'all'
+      ? OUTLINE_SECTIONS
+      : OUTLINE_SECTIONS.filter(function(s) { return s.id === appState.outlineSection; });
+    pane.innerHTML = sectionsToShow.map(renderOutlineSectionBlock).join('');
+  } else {
+    pane.innerHTML = renderKnowledgeContent();
+  }
+}
+
+function updateTabButtons() {
+  const btnO = document.getElementById('tab-btn-outline');
+  const btnK = document.getElementById('tab-btn-knowledge');
+  if (btnO) {
+    btnO.className = appState.mainArea === 'outline' ? 'button button--active' : 'button button--secondary';
+  }
+  if (btnK) {
+    btnK.className = appState.mainArea === 'knowledge' ? 'button button--active' : 'button button--secondary';
+  }
+}
+
+function updateUI() {
+  updateTabButtons();
+  renderLeftNav();
+  renderRightPane();
+  updateKpis();
+}
+
+// ==================== INITIALIZATION ====================
+async function initApp() {
+  if ('speechSynthesis' in window) {
+    findGbVoice();
+    window.speechSynthesis.onvoiceschanged = findGbVoice;
+  }
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (saved.mainArea === 'outline' || saved.mainArea === 'knowledge') {
+          appState.mainArea = saved.mainArea;
+        }
+        if (typeof saved.outlineSection === 'string') {
+          appState.outlineSection = saved.outlineSection;
+        }
+        if (typeof saved.knowledgeSection === 'string') {
+          appState.knowledgeSection = saved.knowledgeSection;
+        }
+        if (saved.answers && typeof saved.answers === 'object') {
+          appState.answers = saved.answers;
+        }
+        if (saved.revealed && typeof saved.revealed === 'object') {
+          appState.revealed = saved.revealed;
+        }
+      }
+    } catch (e) {
+      // Start fresh on error
+    }
+  }
+
+  updateUI();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>
